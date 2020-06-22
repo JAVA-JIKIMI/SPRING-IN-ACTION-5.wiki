@@ -1,6 +1,6 @@
 Welcome to the SPRING-IN-ACTION-5 wiki!
 
-# Effective java 3/E
+# SPRING IN ACTION 5/E
 
 ## 0주차 들어가기 
 * [소개](https://github.com/JAVA-JIKIMI/SPRING-IN-ACTION-5/wiki/소개)  
