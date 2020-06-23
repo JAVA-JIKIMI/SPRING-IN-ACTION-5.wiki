@@ -8,4 +8,4 @@ Welcome to the SPRING-IN-ACTION-5 wiki!
 * [오프라인 모임내용](https://github.com/JAVA-JIKIMI/SPRING-IN-ACTION-5/wiki/오프라인)  
 
 ## PART 1. 스프링 기초
-* [[chap 1] 스프링 시작하기 @정인철](https://github.com/https://github.com/JAVA-JIKIMI/SPRING-IN-ACTION-5/wiki/chap-1)
+* [[chap 1] 스프링 시작하기 @정인철](https://github.com/JAVA-JIKIMI/SPRING-IN-ACTION-5/wiki/chap-1)
