@@ -4,7 +4,7 @@ Welcome to the SPRING-IN-ACTION-5 wiki!
 
 ## 0주차 들어가기 
 * [소개](https://github.com/JAVA-JIKIMI/SPRING-IN-ACTION-5/wiki/소개)  
-* 한주에 각자 챕터 1개씩 업로드 하고 발표 (정인철 -> 이경희 -> 유정현 -> 노시준 -> 박효원 -> ???)
+* 한주에 각자 챕터 1개씩 업로드 하고 발표 (정인철 -> 이경희 -> 유정현 -> 노시준 -> 박효원)
 * [오프라인 모임내용](https://github.com/JAVA-JIKIMI/SPRING-IN-ACTION-5/wiki/오프라인)  
 
 ## PART 1. 스프링 기초
