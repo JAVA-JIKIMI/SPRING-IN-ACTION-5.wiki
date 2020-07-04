@@ -505,7 +505,7 @@ JdbcIngredientRepository의 save 메서드에서는 update 메서드를 사용�
 
 객체를 저장할 때보다 퍼시스턴스 처리가 더 복잡할 때는 어떻게 update 메서드를 사용하는지 알아보자
 
-##JdbcTemplate을 사용해서 데이터 저장하기
+## JdbcTemplate을 사용해서 데이터 저장하기
 앞의 식자재에서 했던 것처럼 우선 타코와 주문 리퍼지터리에서 Taco와 Order 객체를 저장하기 위한 인터페이스를 정의하자.
 
 Taco 객체를 저장하는데 필요한 TacoRepository 인터페이스는 다음과 같다.
