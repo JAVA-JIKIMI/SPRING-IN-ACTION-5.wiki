@@ -9,5 +9,5 @@ Welcome to the SPRING-IN-ACTION-5 wiki!
 
 ## PART 1. 스프링 기초
 * [[chap 2] 웹 애플리케이션 개발하기 @정인철](https://github.com/JAVA-JIKIMI/SPRING-IN-ACTION-5/wiki/chap-2)
-* [[chap 3] 데이터로 작업하기 @유정현](https://github.com/JAVA-JIKIMI/SPRING-IN-ACTION-5/wiki/chap-3)
+* [[chap 3] 데이터로 작업하기 @노시준](https://github.com/JAVA-JIKIMI/SPRING-IN-ACTION-5/wiki/chap-3)
 * [[chap 4] 스프링 시큐리티 @이경희](https://github.com/JAVA-JIKIMI/SPRING-IN-ACTION-5/wiki/chap-4)
