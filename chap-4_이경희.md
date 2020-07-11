@@ -13,7 +13,7 @@ Enabling Spring security
 
 2. HTTP 기본 인증 상자 제공
 
-![https://s3-us-west-2.amazonaws.com/secure.notion-static.com/2dca23b7-d2a7-418f-ae58-0318fd0978b8/Untitled.png](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/2dca23b7-d2a7-418f-ae58-0318fd0978b8/Untitled.png)
+![image](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/2dca23b7-d2a7-418f-ae58-0318fd0978b8/Untitled.png)
 
 Username 필드에 user를 입력한다. Password는 무작위로 자동 생성된다. 
 
