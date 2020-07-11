@@ -265,10 +265,10 @@ public Ingredient findById(String id) {
 @Override
 	public Ingredient save(Ingredient ingredient) {
 		jdbc.update(
-				"insert into Ingredient (id, name, type) values (?, ?, ?)",
-				ingredient.getId(),
-				ingredient.getName(),
-				ingredient.getType().toString());
+			"insert into Ingredient (id, name, type) values (?, ?, ?)",
+			ingredient.getId(),
+			ingredient.getName(),
+			ingredient.getType().toString());
 		return ingredient;
 	}
 ```
