@@ -107,7 +107,7 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
 - configure() 메서드에는  인증을 하기 위해  사용자를 찾는 방법을 지정
 - 인자로 전달된 AuthenticationManagerBuilder를 사용한다.
 
-1. 인메모리 사용자 스토어에 사용자 정의하기
+## 4.2.1. 인메모리 사용자 스토어에 사용자 정의하기
     - 테스트 목적이나 간단한 애플리케이션에는 편리
     - 사용자 정보의 추가나 변경이 쉽지 않다.
     - 사용자의 추가, 삭제, 변경을 해야  한다면 보안 구성 코드를 변경한 후 애플리케이션을 다시 빌드하고 배포, 설치
@@ -133,7 +133,7 @@ public void configure(AuthenticationManagerBuilder authenticationManagerBuilder)
 
 > 스프링 5부터는 반드시 비밀번호를 암호화해야 하므로 만일 password()메서드를 호출하여 암호화하지 않으면 접근 거부(HTTP 443) 또는 Internal Server  Error(HTTP 500)가 발생된다.
 
-2. JDBC 기반의 사용자 스토어
+## 4.2.2 JDBC 기반의 사용자 스토어
 
 - 사용자 정보는 관계형 데이터 베이스로 유지/관리되는 경우가 많으므로 JDBC 기반의 사용자 스토어가 적합해 보인다.
 
@@ -221,11 +221,32 @@ public interface PasswordEncoder {
 
 4.2.3 LDAP 기반 사용자 스토어 
 
+LDAP 이란 무엇인가요?
+
+LDAP(Lightweight Directory Access Protocol)
+
+```java
+@Override
+public void configure(AuthenticationManagerBuilder authenticationManagerBuilder) throws Exception {
+    authenticationManagerBuilder.ldapAuthentication()
+                                .userSearchBase("ou=people")
+                                .userSearchFilter("(uid={0}")
+                                .groupSearchBase("ou=groups")
+                                .groupSearchFilter("member={0}")
+                                .passwordCompare()
+                                .passwordEncoder(new BCryptPasswordEncoder())
+                                .passwordAttribute("userPasscode");
+}
+```
+* userSearchBase() 메서드는 사용자를 찾기 위한 기준점 쿼리를 제공
+* groupSearchBase()에는 그룹을 찾기 위한 기준점 쿼리를 지정
+
+
 4.2.4 사용자 인증의 커스터 마이징 
 
-사용자 데이터도 같은 방법으로 퍼시스턴스를 처리한다.
+사용자 데이터도 앞 챕터의 내용과 같은 방법으로 퍼시스턴스를 처리한다.
 
-JDBC기반 인증을 사용할 수 있다.
+- JDBC기반 인증을 사용할 수 있다.
 
 - 사용자 정보를 저장하는 도메인 객체와 리퍼지터리 인터페이스를 생성한다.
 
@@ -237,6 +258,14 @@ JDBC기반 인증을 사용할 수 있다.
 # 사용자 명세 서비스 생성하기
 
 - 스프링 시큐리티의 UserDetailsService는 다음과 같이 간단한 인터페이스다.
+
+```java
+
+
+
+```
+
+
 
 ```java
 public interface UserDetailsService {
