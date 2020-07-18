@@ -485,3 +485,36 @@ public class RegistrationForm {
 
 ```
 
+* RegistrationForm은 유용한 속성들을 정의하는 코드
+* 클래스 생성자와 속성들의 게터 세터는 컴파일시 롬복에서 자동으로 생성해준다. 
+* toUser() 메서드는 RegistrationForm의 속성 값을 갖는 새로운 User 객체를 생성한다. 
+> 이 객체는 processRegistration() 메서드에서 UserRepository를 사용하여 저장된다. 
+
+* RegistrationController에는 PasswordEncoder가 주입된다는 것을 이미 알고 있다. 이것은 SecurityConfig 클래스에 추가했던 PasswordEnCoder빈과 똑같은 것이다. 
+* 폼 제출이 처리될 때 RegistrationController는 PasswordEncoder 객체(여기서는 BCryptPasswordEncoder)를 toUser()는 PasswordEncoder 객체를 사용해서 암호화한다. 
+* 비밀번호가 데이터베이스에 저장되기 전에 toUser()는 PasswordEncoder 객체를 사용해서 암호화한다. 
+* 제출된 비밀번호는 이런 방법으로 암호화된 형태로 저장되며 향후에 사용자 명세 서비스가 이 비밀번호를 사용해서 사용자를 인증한다. 
+> 타코 클라우드 애플리케이션의 사용자 등록과 인증 지원이 완성되었다. 
+
+# 기본적으로 모든 웹 요청은 인증이 필요하기 때문에 이 문제를 해결하기 위해 지금부터는 웹 요청의 보안을 처리하는 방법을 알아야 한다.
+
+4.3 웹 요청 보안 처리하기 
+
+```java 
+@Override 
+protected void configure(HttpSecurity http) throws Exception {
+...
+}
+```
+
+* configure() 메서드는 HttpSecurity 객체를 인자로 받는다. 
+* HttpSecurity 객체는 웹 수준에서 보안을 처리하는 방법을 구성하는데 사용된다. HttpSecurity를 사용해서 구성할 수 있는 것은 다음과 같다.
+> HTTP 요청 처리를 허용하기 전에 충족되어야 할 특정 보안 조건을 구성한다. 
+
+> 커스텀 로그인 페이지를  구성한다. 
+
+> 사용자가 애플리케이션의 로그아웃을 할 수 있도록 한다. 
+
+> CSRF 공격으로부터 보호하도록 구성한다. 
+
+## 해당 요청 시에 사용자가 합당한 권한을 갖는지 확인하는 것이 HttpSecurity 구성에서 가장 많이 하는 것 중 하나다. 
