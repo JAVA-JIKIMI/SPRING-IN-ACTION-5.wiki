@@ -522,15 +522,15 @@ protected void configure(HttpSecurity http) throws Exception {
 * 타코 클라우드 고객이 이런 보안 요구사항들을 충족하는지 확인하는 방법
 
 4.3.1 웹 요청 보안 처리하기
-[시나리오 생각해보기] 
-step 1 
+* [시나리오 생각해보기] 
+* step 1 
 웹 요청 처리를 위한 절차를 생각해본다. 이런 규칙을 지정할 때에는 순서가 중요하다.
 1. 요청 API /design과 /orders에 대해 인증된 사용자에게만 허용되어야 한다. 
 2. 이외의 모든 다른 요청은 모든 사용자에게 허용되어야 한다. 
 3. configure() 메서드 에서 요구사항을 정확하게 처리해 준다. 
  
-step 2
-configure 메서드의 요구사항 및 조건
+* step 2
+* configure 메서드의 요구사항 및 조건
 1. antMatchers() 순서를 바꾸면 모든 요청의 사용자에게 permitAll()이 적용되므로 /design과 /orders의 요청은 효력이 없어진다. 
 2. hasRole()과 permitAll은 요청 경로의 보안 요구를 선언하는 메서드다. 
 3. configure 메서드에 필요한 보안 규칙을 추가한다. 
@@ -603,7 +603,8 @@ principal | 해당 사용자의 principal 객체 |
  
 ## 4.3.2 커스텀 
 * 타코 애플리케이션 로그인 페이지 작성
-[시나리오 생각해보기]
+- [x] [시나리오 생각해보기]
 1. 스프링 시큐리티에서 제공하는 HTTP 기본 로그인 폼을 커스텀 로그인 페이지로 변경한다. 
 2. 기본 로그인 페이지를 교체하기 위해 커스텀 로그인 페이지가 있는 경로를 스프링 시큐리티에 알려주어야 함.
 3. configure(HttpSecurity) 메서드의 인자로 전달되는 HttpSecurity 객체의 formLogin() 호출하여 변경된 로그인 페이지를 알려준다. 
+
