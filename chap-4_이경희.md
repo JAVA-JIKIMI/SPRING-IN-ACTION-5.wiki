@@ -255,17 +255,81 @@ public void configure(AuthenticationManagerBuilder authenticationManagerBuilder)
 - 애플리케이션을 사용해서 타코 클라우드 고객이 등록할 때는 사용자 이름과 비밀번호 외에 전체 이름, 주소, 전화번호도 제공해야 한다.
 - 이 정보는 주문 폼에 미리 보여주기 위해 사용되지만 이외의 다양한 목적으로도 사용될 수 있다.
 
-# 사용자 명세 서비스 생성하기
-
-- 스프링 시큐리티의 UserDetailsService는 다음과 같이 간단한 인터페이스다.
-
 ```java
+사용자 개체(entity) 정의하기
+@Entity
+@Data
+@NoArgsConstructor(access=AccessLevel.PRIVATE, force=true)
+@RequiredArgsConstructor
+public class User implements UserDetails {
+   private static final long serialVersionUID = 1L;
 
+@Id
+@GeneratedValue(strategy=GerenationType.AUTO)
+private Long id;
 
+private final String username;
+private final String password;
+private final String fullname;
+private final String street;
+private final String city;
+private final String state;
+private final String zip;
+private final String phoneNumber;
+
+@Override
+public Collection<? extends GrantedAutority> getAuthorities() {
+    return Arrays.asList(new SimpleGrantedAuthority("ROLE_USER"));
+}
+
+@Override
+public boolean isAccountNonExpired() {
+    return true;
+}
+
+@Override
+public boolean isAccountedNonLocked() {
+    return true;
+}
+
+@Override
+public boolean isCredentialsNonExpired() {
+   return true;
+}
+
+@Override
+public boolean isEnabled() {
+   return true;
+}
+ 
+}
 
 ```
 
+* 3장에서 정의했던 다른 도메인 클래스보다 User 클래스는 더 많은 정보를 포함한다. 
+* 몇가지 속성 정의와 더불어 User 클래스는 스프링 시큐리티의 UserDetails 인터페이스를 구현한다. 
+* userDetails를 구현한 User 클래스는 기본 사용자 정보를 프레임 워크에 제공한다. 
+> 예를 들어 해당 사용자에게 부여된 권한과 해당 사용자 계정을 사용할 수 있는지의 여부 등이다. (권한과 접속 계정 상태)  
+* getAuthorities() 메서드는 해당 사용자에게 부여된 권한을 저장한 컬렉션을 반환한다. 
+* 메서드 이름이 is로 시작하고 Expired로 끝나는 다양한 메서드들은 해당 사용자 계정의 활성화 또는 비활성화 여부를 나타내는 boolean 값을 반환한다. 
+> 일단 지금은 타코 클라우드에서 사용자를 비활성화할 필요가 없으므로 메서드 이름이 is로 시작하고 Expired로 끝나는 메서드들은 모두 true(사용자가 활성화됨을 나타냄)를 반환한다. 
 
+> User가 정의되었으므로 이제는 다음과 같이 리퍼지터리 인터페이스를 정의할 수 있다. 
+* 사용자 이름, id로 User를 찾기 위해 사용자 명세 서비스에서 사용 
+```java
+package tacos.data;
+import org.springframework.data.repository.CrudRepository;
+import tacos.User;
+
+public interface UserRepository extends CrudRepository<User, Long> {
+    User findByUsername(String username);
+}
+
+```
+
+# 사용자 명세 서비스 생성하기
+
+- 스프링 시큐리티의 UserDetailsService는 다음과 같이 간단한 인터페이스다.
 
 ```java
 public interface UserDetailsService {
@@ -274,9 +338,150 @@ public interface UserDetailsService {
 }
 ```
 
-- 이 인터페이스를 구현하는 클래스의 메서드에는 사용자 이름이 인자로 전달되며 메서드 실행 후 UserDetails 객체가 반환
+- 이 인터페이스를 구현하는 클래스의 메서드에는 사용자 이름이 인자로 전달되며 메서드 실행 후 UserDetails 객체가 반환된다. 
 - 해당 사용자 이름이 없으면 UsernameNotFoundException을 발생시킨다.
 - User 클래스에서는 UserDetails를 구현하고 UserRepository에서는 findByUsername() 메서드를 제공하므로, 우리의 UserDetailsService 구현 클래스에서 사용해야 하는 모든 것이 준비 완료
 
+* 커스텀 사용자 명세 서비스 정의하기
 
+```java
+public class UserRepositoryUserDetailsService implemnents UserDetailsService {
+	private UserRepository userRepo;
+
+@Autowired 
+public UserRepositoryUserDetailsService(UserRepository userRepo) {
+   this.userRepo = userRepoo;
+}
+
+@Override
+public UserDetails loadUserByUsername(Stribng username) throws UsernameNotFoundException {
+   User user = userRepo.findByUsername(username);
+
+   if(user != null) {
+      return user;
+   }
+   throw new UsernameNotFoundException(
+       "User '"+ username + "' not found");
+}
+
+}
+```
+
+
+> UserRepositoryUserDetailsService 에서는 생성자를 통해서 UserRepository의 인스턴스가 주입된다. 
+
+> 그 다음 loadUserByUsername() 메서드에서는 주입된 UserRepository인스턴스의 findByUsername()을 호출하여 User를 찾는다. 
+
+> UserRepositoryUserDetailsService 클래스에는 @Service 애노테이션이 지정되어 있다. 스프링 스테레오타입 애노테이션 중 하나이며 스프링이 검색을 해준다는 것을 나타낸다.
+
+> 따라서 이 클래스를 빈으로 선언하지 않아도 된다. 스프링이 자동으로 이 클래스를 찾아 빈으로 생성하기 때문이다. 
+
+* 그러나 우리의 [커스텀 명세 서비스를 스프링 시큐리티에 구성]하는 것을 여전히 해야 한다. 
+1. SecurityConfig 클래스의 configure() 메서드에 다음과 같이 추가하면 된다. 
+
+```java
+public class SecurityConfig extends WebSecurityConfigurerAdapter {
+...
+
+@Autowired 
+private UserDetailsService userDetailsService;
+
+@Override 
+protected void configure(AuthenticationManagerBuilder authentication) throws Exception {
+   authentication.userDetailsService(userDetailsService);
+}
+
+
+```
+* SecurityConfig로 자동 주입된 UserDetailsService 인스턴스를 인자로 전달하여 UserDetailsService() 메서드를 호출한다. 
+
+2. JDBC 기반 인증에서 했던 것 처럼 비밀번호가 암호화되어 데이터베이스에 저장될 수 있도록 비밀번호 인코더를 구성해야 한다.
+* 이때는 우선 PasswordEncoder 타입의 빈을 선언한다. 
+* PasswordEncoder()를 호출하여 이 빈을 우리의 사용자 명세 서비스에 구성 config에 주입하게 하면 된다. 
+
+
+```java
+public class SecurityConfig extends WebSecurityConfigurerAdapter {
+...
+
+@Autowired 
+private UserDetailsService userDetailsService;
+
+@Bean 
+public PasswordEncoder encoder() {
+    return new BCryptPasswordEncoder();
+}
+
+@Override 
+protected void configure(AuthenticationManagerBuilder authentication) throws Exception {
+   authentication
+   .userDetailsService(userDetailsService)
+   .passwordEncoder(encoder());
+}
+
+```
+
+* 여기서 configure() 메서드의 제일 마지막 코드에 주목
+* 단순히 encoder() 메서드를 호출한 후 반환값을 passwordEncoder()의 인자로 전달하는 것처럼 보인다. 
+* 실제로는 encoder()에 @Bean 애노테이션이 지정되었으므로 encoder() 메서드가 생성한 BCryptPasswordEncoder 인스턴스가 스프링 애플리케이션 컨텍스트에 등록, 관리되며 이 인스턴스가 애플리케이션 컨텍스트로부터 주입되어 반환된다. 이렇게 함으로써 우리가 원하는 종류의 PasswordEncoder 인스턴스가 스프링 애플리케이션 컨텍스트에 등록, 관리되며 이 인스턴스가 애플리케이션 컨텍스트로부터 주입되어 반환된다. 이렇게 함으로써 우리가 원하는 종류의 PasswordEncoder 빈 객체를 스프링의 관리하에 사용할 수 있다(클래스와 클래스 인스턴스 생성 및 주입의 전 과정을 스프링이 관리하는 @Component 애노테이션과는 의미가 다르다).
+
+> 다음 JPA 리퍼지토리에서 사용자 정보를 읽는 커스텀 사용자 명세 서비스를 갖게 되었으므로 데이터베이스에 사용자 정보를 저장하는 방법이 필요
+1. 사용자 등록 페이지 생성
+* 스프링 시큐리티에서는 보안의 많은 관점을 알아서 처리해 준다. 그러나 사용자 등록 절차에는 직접 개입하지 않는다.
+* 이를 처리하기 위한 스프링 MVC 코드를 작성
+* RegistrationController 클래스에서는 등록 폼을 보여주고 처리한다.
+
+> 사용자 등록 컨트롤러 
+```java
+@Controller // 이 클래스가 컨트롤러임을 나타내고 컴포넌트 자동 검색이 되어야 한다
+@RequestMapping("/register")
+public class RegistrationController {
+   private UserRepository userRepo;
+   private PasswordEncoder passwordEncoder;
+
+   public RegistrationController(UserRepository userRepo, PasswordEncoder passwordEncoder) {
+     this.userRepo = userRepo;
+     this.passwordEncoder = passwordEncoder;
+   }
+
+   @GetMapping 
+   public String registerForm() {
+      return "registration";
+   }
+
+   @PostMapping
+   public String proccessRegistration(RegistrationForm form) {
+      userRepo.save(form.toUser(passwordEncoder));
+      return "redirect:/login";
+   }
+}
+
+```
+* /register의 GET요청이 registerForm() 메서드에 의해 처리된다. 이 메서드에서는 논리 뷰 이름이 registration만 반환한다. 
+* 반환된 뷰(registration)를 정의하는 Thymeleaf 템플릿을 보여준다. 
+* proccessRegistration() 메서드에서 HTTP POST 요청이 처리된다. 이때 이 메서드의 인자로 전달된 RegistrationForm 객체가 요청 데이터와 바인딩 된다. 
+
+
+```java
+
+
+@Data
+public class RegistrationForm {
+
+   private String username;
+   private String password; 
+   private String fullname;
+   private String street;
+   private String city;
+   private String state;
+   private String zip;
+   private String phone;
+
+   public User toUser(PasswordEncoder passwordEncoder) {
+      return new User(
+        username, passwordEncoder.encode(password), fullname, street, city, state, zip, phone);   
+   }
+}
+
+```
 
