@@ -522,7 +522,7 @@ protected void configure(HttpSecurity http) throws Exception {
 * 타코 클라우드 고객이 이런 보안 요구사항들을 충족하는지 확인하는 방법
 
 4.3.1 웹 요청 보안 처리하기
-* [시나리오 생각해보기] 
+- [x] [시나리오 생각해보기] 
 * step 1 
 웹 요청 처리를 위한 절차를 생각해본다. 이런 규칙을 지정할 때에는 순서가 중요하다.
 1. 요청 API /design과 /orders에 대해 인증된 사용자에게만 허용되어야 한다. 
@@ -564,7 +564,7 @@ protected void configure(HttpSecurity http) throws Exception {
 }
 
 ```
-[표 4.1 *요청 경로가 보안 처리되는 방법을 정의하는 구성 메서드* ]
+#### [표 4.1 *요청 경로가 보안 처리되는 방법을 정의하는 구성 메서드* ]
 메서드 | 하는일 | 
 ----- | ----- |
 access(String) | 인자로 전달된 SpEL(Spring Expression Language. 표현식이 true면 접근을 허용한다. | 
@@ -585,7 +585,7 @@ rememberMe() | remember-me(이전 로그인 정보나 쿠키나 데이터베이�
 
 > 이의 대안으로 access() 메서드를 사용하면 더 풍부한 보안 규칙을 선언하기 위해 SpEL  
 
-[표 4.2 *스프링 시큐리티에서 확장된 SpEL*]
+#### [표 4.2 *스프링 시큐리티에서 확장된 SpEL*]
 메서드 | 하는일 | 
 ----- | ----- |
 authentication | 해당 사용자의 인증 객체 |
@@ -601,10 +601,33 @@ permitAll | 항상 true를 산출한다. |
 principal | 해당 사용자의 principal 객체 | 
 
  
-## 4.3.2 커스텀 
+## 4.3.2 커스텀 로그인 페이지 생성하기
 * 타코 애플리케이션 로그인 페이지 작성
 - [x] [시나리오 생각해보기]
 1. 스프링 시큐리티에서 제공하는 HTTP 기본 로그인 폼을 커스텀 로그인 페이지로 변경한다. 
 2. 기본 로그인 페이지를 교체하기 위해 커스텀 로그인 페이지가 있는 경로를 스프링 시큐리티에 알려주어야 함.
-3. configure(HttpSecurity) 메서드의 인자로 전달되는 HttpSecurity 객체의 formLogin() 호출하여 변경된 로그인 페이지를 알려준다. 
+3. and() 호출을 추가하여 인증 구성 코드와 연결시킨다. 추가적인 새 HTTP 구성을 적용할 준비가 되었다는 것을 나타낸다. 
+4. configure(HttpSecurity) 메서드의 인자로 전달되는 HttpSecurity 객체의 formLogin() 호출하여 변경된 로그인 페이지를 알려준다. 
+5. formLogin()은 커스텀 로그인 폼을 구성하기 위해 호출한다. 
+6. loginPage()에는 커스텀 로그인 페이지의 경로를 지정한다. 
+7. 사용자가 인증되지 않아 로그인이 필요하다고 스프링 시큐리티가 판단할 때 해당 경로를 연결해준다. 
+8. 해당 경로의 요청을 처리하는 컨트롤러를 제공해야 한다. 
+9. WebConfig에 뷰 컨트롤러로 선언
+10. addViewControllers() 메서드에서는 로그인 페이지의 뷰 컨트롤러를 설정
+11. '/' 경로를 홈페이지 컨트롤러에 연관시키는 뷰 컨트롤러도 지정되어 있다. 
+
+#### 리스트 4.13 WebConfig에 뷰 컨트롤러 선언하기  
+ 
+```java
+protected void configure(HttpSecurity http)  throws Exception  {
+   http
+   .authorzeRequests()
+   .antMatchers("/design", "/orders")
+   .access("hasRole('ROLE_USER')")
+   .antMatchers("/", "/**").access("permitAll")
+   .and()
+   .formLogin()
+   .loginPage("/login");
+}
+```
 
