@@ -518,3 +518,35 @@ protected void configure(HttpSecurity http) throws Exception {
 > CSRF 공격으로부터 보호하도록 구성한다. 
 
 ## 해당 요청 시에 사용자가 합당한 권한을 갖는지 확인하는 것이 HttpSecurity 구성에서 가장 많이 하는 것 중 하나다. 
+
+* 타코 클라우드 고객이 이런 보안 요구사항들을 충족하는지 확인하는 방법
+
+4.3.1 웹 요청 보안 처리하기
+[시나리오 생각해보기] 
+step 1 
+웹 요청 처리를 위한 절차를 생각해본다. 이런 규칙을 지정할 때에는 순서가 중요하다.
+1. 요청 API /design과 /orders에 대해 인증된 사용자에게만 허용되어야 한다. 
+2. 이외의 모든 다른 요청은 모든 사용자에게 허용되어야 한다. 
+3. configure() 메서드 에서 요구사항을 정확하게 처리해 준다. 
+ 
+step 2
+configure 메서드의 요구사항 및 조건
+1. antMatchers() 순서를 바꾸면 모든 요청의 사용자에게 permitAll()이 적용되므로 /design과 /orders의 요청은 효력이 없어진다. 
+2. hasRole()과 permitAll은 요청 경로의 보안 요구를 선언하는 메서드다. 
+
+# 사용 가능한 모든 메서드를 보여준다. 
+요청 경로가 보안 처리되는 방법을 정의하는 구성 메서드와 그 메서드가 하는일에 대해서 알아보자.
+
+
+
+```java 
+@Override 
+protected void configure(HttpSecurity http) throws Exception {
+     http
+     .authorizeRequests()   //ExpressiontInterceptUrlRegistry 객체를 반환 
+     .antMatchers("/design", "/orders")
+     .hasRole("ROLE_USER")
+     .antMatcher("/", "/**").permitAll();
+}
+
+```
