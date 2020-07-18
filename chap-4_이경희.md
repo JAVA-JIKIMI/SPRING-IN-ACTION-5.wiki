@@ -533,17 +533,31 @@ step 2
 configure 메서드의 요구사항 및 조건
 1. antMatchers() 순서를 바꾸면 모든 요청의 사용자에게 permitAll()이 적용되므로 /design과 /orders의 요청은 효력이 없어진다. 
 2. hasRole()과 permitAll은 요청 경로의 보안 요구를 선언하는 메서드다. 
+3. configure 메서드에 필요한 보안 규칙을 추가한다. 
+4. 애플리케이션의 인증 요구사항은 간단하게 access()와 SpEL 표현식을 사용하여 해결한다. 
 
 # 사용 가능한 모든 메서드를 보여준다. 
 요청 경로가 보안 처리되는 방법을 정의하는 구성 메서드와 그 메서드가 하는일에 대해서 알아보자.
 
+# 4.11 스프링 표현식을 사용해서 인증 규칙 정의하기
+```java 
+@Override 
+protected void configure(HttpSecurity http) throws Exception { 
+    http 
+    .authorizeRequests()
+    .antMatchers("design", "orders")
+    .access("hasRole('ROLE_USER')")
+    .antMatcher("/", "/**").access("PermitAll");
+}
+```
 
 
 ```java 
 @Override 
 protected void configure(HttpSecurity http) throws Exception {
      http
-     .authorizeRequests()   //ExpressiontInterceptUrlRegistry 객체를 반환 
+     .authorizeRequests()   // ExpressiontInterceptUrlRegistry 객체를 반환 
+                            // ExpressionUrlAuthorizationConfigurer<HttpSecurity>.ExpressionInterceptUrlRegistry
      .antMatchers("/design", "/orders")
      .hasRole("ROLE_USER")
      .antMatcher("/", "/**").permitAll();
@@ -586,3 +600,10 @@ isRememberMe() | 해당 사용자가 remember-me 기능으로 인증되었으면
 permitAll | 항상 true를 산출한다. | 
 principal | 해당 사용자의 principal 객체 | 
 
+ 
+## 4.3.2 커스텀 
+* 타코 애플리케이션 로그인 페이지 작성
+[시나리오 생각해보기]
+1. 스프링 시큐리티에서 제공하는 HTTP 기본 로그인 폼을 커스텀 로그인 페이지로 변경한다. 
+2. 기본 로그인 페이지를 교체하기 위해 커스텀 로그인 페이지가 있는 경로를 스프링 시큐리티에 알려주어야 함.
+3. configure(HttpSecurity) 메서드의 인자로 전달되는 HttpSecurity 객체의 formLogin() 호출하여 변경된 로그인 페이지를 알려준다. 
