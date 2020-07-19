@@ -713,6 +713,7 @@ public void addViewControllers(ViewControllerRegistry registry) {
 * 사용자가 로그인 되어 있는 것 이외의 사용자 경험(주문서를 작성한다 혹은 다른 여러가지 행위) 에 맞추려면 그들이 누구인지 사전에 아는 것도 중요하다.
 
 -[x] [사용자를 인지하는 방법 시나리오]
+
 1. OrderController 에서 주문 폼과 바인딩되는 Order 객체를 최초 생성할 때 해당 주문을 하는 사용자의 정보가 주문 폼에 미리 넣어져 있지 않다면?
 2. 사용자 정보를 로그인시에 알 수 있고 주문서를 작성할 때 또한 사전에 등록된 정보를 넣어준다면 주문할 때마다 다시 입력할 필요가 없다. 
 3. 사용자 주문 데이터를 데이터 베이스에 저장할 때 주문이 생성되는 User 정보와 Order를 연관시킬 수 있어야 한다. 
@@ -723,6 +724,9 @@ public void addViewControllers(ViewControllerRegistry registry) {
 8. proccessOrder() 메서드에서 java.security.Principal 객체를 인자로 받도록 한다.
 9. Principal 객체의 name 속성을 사용해서 UserRepository의 사용자를 찾는다. 
 10. 해당 사용자가 있을 경우 결과를 반환하여 클라이언트에게 전달한다. 
+
+[요약]
+- 사용자와 주문을 연결시키는 것에 추가하여 현재 주문을 하는 인증된 사용자의 이름과 주소를 주문 폼에 미리 채워서 보여준다.
 
 - [x] 스프링 시큐리티에서 사용자가 누구인지 결정하는 방법 4가지   
 1. Principal 객체를 컨트롤러 메서드에 주입한다. 
@@ -745,11 +749,18 @@ public String proccessOrder(@Valid Order order, Errors errors, SessionStatus ses
 }
 ```
 3. SecurityContextHolder를 사용해서 보안 컨텍스트를 얻는다. 
-
+- 인증된 사용자가 누구인지 식별하는  방법으로 보안 특정 코드가 많아서 조금 어렵게 보인다.
+- 보안 컨텍스트로부터 Authentication 객체를 얻은 후 Principal 객체(인증된 사용자를 나타냄)를 요청하면 된다. 반환되는 객체를 User 타입으로 변경  
+- 컨트롤러의 처리 메서드와 애플리케이션의 어디에서는 사용할 수 있다.
+```java
+Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+User user = (User) authentication.getPrincipal();
+```
 
 4. @AuthenticationPrincipal 애노테이션을 메서드에 지정한다. (가장 명쾌한 해결 방법)
 - proccessOrder()의 인자로 User 객체를 전달
-
+- 타입 변환이 필요없고 Authentication과 동일하게 보안 특정 코드만 갖는다.
+- User 객체가 proccessOrder()에 전달되면 해당 주문(Order 객체)에서 사용할 준비가 된 것이다. 
 
 #### 리스트 4.16 Order 클래스에 새로운 속성 추가하기 
 ```java
@@ -768,9 +779,64 @@ public class Order implements Serializable {
 }
 ```
 
+#### 리스트 4.17  OrderController의 proccessOrder() 변경하기
+```java
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+...
+import tacos.User;
+...
+@PostMapping
+public String proccessOrder(@Valid Order order,  Errors errors, SessionStatus sessionStatus, @AuthenticationPrincipal User user) {
+   if(errors.hasErrors()) {
+      return "orderForm";
+   } 
+   order.setUser(user);
+   orderRepo.save(order);
+   sessionStatus.setComplete();
+   
+   return "redirect:/";
+}
+...
 
+```
 
+#### 리스트 4.18  OrderController의 orderForm() 변경하기
+[사용자 정보를 활용하기]
+- 인증된 사용자를 메서드 인자로 받아서 (@Authentication Principal) 해당 사용자의 이름과 주소를 Order 객체의 각 속성에 설정 
 
+```java
+import org.springframework.web.bind.aanotation.ModelAttribute;
+
+@GetMapping("/current")
+public String orderForm(@AuthenticationPrincipal User user, @ModelAttribute Order order) {
+   if(order.getDeliveryName() == null) {
+      order.setDeliveryName(user.getFullname());
+   } 
+   if(order.getDeliveryStreet() == null) {
+      order.setDeliveryStreet(user.getStreet());
+   }
+   if(order.getDeliveryCity() == null) { 
+      order.setDeliveryState(user.getState());
+   }
+   if(order.getDeliveryZip() == null) {
+      order.setDeliveryZip(user.getZip()));
+   }
+
+   return "orderForm";
+}
+
+```
+
+## 4.5 각 폼에 로그아웃 버튼 루가하고 사용자 정보 보여주기
+- 로그아웃 버튼과 사용자 정보를 보여주는 필드를 각 폼에 추가한다. 
+- 사용자가 타코를 생성할 수 있는 디자인 페이지로 이동하는 참조와 로그아웃 버튼을 홈페이지에 추가한다. 
+
+[정리]
+- [x] 스프링 시큐리티 구성
+- [x] 커스텀 사용자 스토어 구성
+- [x] 사용자 스토어 구성
+- [x] 로그인 페이지 작성
+- [x] 인증된 사용자 정보 파악 
 
 
 
