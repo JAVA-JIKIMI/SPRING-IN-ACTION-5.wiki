@@ -704,5 +704,73 @@ public void addViewControllers(ViewControllerRegistry registry) {
 ```java
 <form method="POST" th:action="@{/login}" id="loginForm">
 ```
+[언제 CSRF를 사용해야하나]
+* 일반 사용자가 브라우저에서 처리 할 수있는 모든 요청에 ​​CSRF 보호를 사용하는 것이 좋습니다. 브라우저 이외의 클라이언트가 사용하는 서비스 만 만드는 경우 CSRF 보호를 사용하지 않을 수 있습니다. [출처 : spring.io]
+* 모든 HTTP 요청[GET, POST 메소드 등 프로토콜은 제어할 수 있는게 아니므로]에 대해 CSRF 처리가 되어 있을 경우 요청을 제어하기 위해 필요하다. 
+* 단 REST API 서버로 실행되는 애플리케이션의 경우는 CSRF를 disable 해야 한다. 
+
+4.4 사용자 인지하기 
+* 사용자가 로그인 되어 있는 것 이외의 사용자 경험(주문서를 작성한다 혹은 다른 여러가지 행위) 에 맞추려면 그들이 누구인지 사전에 아는 것도 중요하다.
+
+-[x] [사용자를 인지하는 방법 시나리오]
+1. OrderController 에서 주문 폼과 바인딩되는 Order 객체를 최초 생성할 때 해당 주문을 하는 사용자의 정보가 주문 폼에 미리 넣어져 있지 않다면?
+2. 사용자 정보를 로그인시에 알 수 있고 주문서를 작성할 때 또한 사전에 등록된 정보를 넣어준다면 주문할 때마다 다시 입력할 필요가 없다. 
+3. 사용자 주문 데이터를 데이터 베이스에 저장할 때 주문이 생성되는 User 정보와 Order를 연관시킬 수 있어야 한다. 
+4. Order 클래스에 새로운 속성을 추가하여 Order 엔티티와 User 엔티티를 연관 지어준다. 
+5. user 속성의 @ManyToOne 애노태아션을 사용하여 한건의 주문을 한명의 사용자에 맵핑 (반대로 한명의 사용자는 여러 주문을 가질 수 있다.
+6. 주문을 처리하는 proccessOrder() 메서드가 주문을 저장하는 일을 수행한다. 
+7. 인증된 사용자가 누구인지에 따라 Order 객체의 setUser()를 호출하여 해당 주문을 사용자와 연결하도록 proccessOrder 메서드를 수정한다. 
+8. proccessOrder() 메서드에서 java.security.Principal 객체를 인자로 받도록 한다.
+9. Principal 객체의 name 속성을 사용해서 UserRepository의 사용자를 찾는다. 
+10. 해당 사용자가 있을 경우 결과를 반환하여 클라이언트에게 전달한다. 
+
+- [x] 스프링 시큐리티에서 사용자가 누구인지 결정하는 방법 4가지   
+1. Principal 객체를 컨트롤러 메서드에 주입한다. 
+```java
+@PostMapping
+public String proccessOrder(@Valid Order order, Errors errors, SessionStatus sessionStatus, Principal principal) {
+    User user = userRepository.findByUsername(principal.getName());
+    order.setUser(user);
+    ...
+}
+```
+
+2. Authentication 객체를 컨트롤러 메서드에 주입한다. 
+```java
+@PostMapping
+public String proccessOrder(@Valid Order order, Errors errors, SessionStatus sessionStatus, Authentication authentication) {
+    User user = (User) authentication.getPrincipal();   // Object 타입을 반환하므로 User 타입으로 변환 
+    order.setUser(user);
+    ...
+}
+```
+3. SecurityContextHolder를 사용해서 보안 컨텍스트를 얻는다. 
+
+
+4. @AuthenticationPrincipal 애노테이션을 메서드에 지정한다. (가장 명쾌한 해결 방법)
+- proccessOrder()의 인자로 User 객체를 전달
+
+
+#### 리스트 4.16 Order 클래스에 새로운 속성 추가하기 
+```java
+import javax.persistence.ManyToOne;
+
+@Data
+@Entity
+@Table(name="Taco_Order")
+public class Order implements Serializable {
+
+   private Date placedAt;
+    
+    @ManyToOne  
+    private User user;
+...
+}
+```
+
+
+
+
+
 
 
