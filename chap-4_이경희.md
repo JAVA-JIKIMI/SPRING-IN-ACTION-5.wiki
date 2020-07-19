@@ -523,13 +523,13 @@ protected void configure(HttpSecurity http) throws Exception {
 
 4.3.1 웹 요청 보안 처리하기
 - [x] [시나리오 생각해보기] 
-* step 1 
+[step 1]
 웹 요청 처리를 위한 절차를 생각해본다. 이런 규칙을 지정할 때에는 순서가 중요하다.
 1. 요청 API /design과 /orders에 대해 인증된 사용자에게만 허용되어야 한다. 
 2. 이외의 모든 다른 요청은 모든 사용자에게 허용되어야 한다. 
 3. configure() 메서드 에서 요구사항을 정확하게 처리해 준다. 
  
-* step 2
+[step 2]
 * configure 메서드의 요구사항 및 조건
 1. antMatchers() 순서를 바꾸면 모든 요청의 사용자에게 permitAll()이 적용되므로 /design과 /orders의 요청은 효력이 없어진다. 
 2. hasRole()과 permitAll은 요청 경로의 보안 요구를 선언하는 메서드다. 
@@ -616,8 +616,6 @@ principal | 해당 사용자의 principal 객체 |
 10. addViewControllers() 메서드에서는 로그인 페이지의 뷰 컨트롤러를 설정
 11. '/' 경로를 홈페이지 컨트롤러에 연관시키는 뷰 컨트롤러도 지정되어 있다. 
 
-#### 리스트 4.13 WebConfig에 뷰 컨트롤러 선언하기  
- 
 ```java
 protected void configure(HttpSecurity http)  throws Exception  {
    http
@@ -630,4 +628,81 @@ protected void configure(HttpSecurity http)  throws Exception  {
    .loginPage("/login");
 }
 ```
+
+
+#### 리스트 4.13 WebConfig에 뷰 컨트롤러 선언하기  
+ 
+```java
+@Override
+public void addViewControllers(ViewControllerRegistry registry) {
+   registry.addViewController("/").setViewName("home");
+   registry.addViewController("/login");
+}
+```
+
+[로그인 페이지 작성과 요청 시나리오 생각해보기]
+- [x] 로그인 페이지 작성 후 서버로 전달해야 할 파라미터와 요청 절차에 대해 생각해본다.  
+1. 요청 페이지에서 로그인 아이디와 패스워드 입력한다. 
+2. 입력한 아이디와 패스워드를 form submit 하며 http method는 POST로 요청을 보낸다. 
+3. 이때 로그인 버튼을 누름과 동시에 클릭 이벤트가 발생되고 /login 경로를 통해 서버로 전달한다. 
+4. 스프링 시큐리티는 /authenticate 경로의 요청으로 로그인을 처리한다. 
+
+
+```java
+.and()
+.formLogin()
+.loginPage("/login")
+.loginProccessingUrl("/authenticate")
+.usernameParameter("user")
+.passwordParameter("pwd")
+
+```
+
+5. 로그인하면 해당 사용자의 로그인이 필요하다고 스프링 시큐리티가 판단했을 당시에 사용자가 머물던 페이지로 바로 이동한다. 
+6. 사용자가 직접 로그인 페이지로 이동했을 경우는 로그인한 후 루트 경로(메인 페이지 등)로 이동한다.
+
+```java
+.and()
+.formLogin()
+.loginPage("/login")
+.defaultSuccessUrl("/design")
+```
+
+## 4.3.3. 로그아웃 하기 
+- [x] [로그아웃 시나리오 생각해보기]
+1. HttpSecurity 객체의 logout을 호출해야 한다. 
+```java
+.and()
+.logout()
+.logoutSuccessUrl("/")
+```
+2. /logout의 POST 요청을 가로채는 보안 필터를 설정한다. 
+3. 로그아웃 기능을 제공하기위해 뷰에 로그아웃 폼과 버튼을 추가해야한다.  
+4. 로그아웃 버튼을 클릭하면 세션이 종료되고 애플리케이션에서 로그아웃 된다. 
+5. 로그아웃 이후 다시 로그인 페이지로 이동시키거나 알림을 주거나 다른 페이지 경로로 이동이 가능하게 할 수 있다. (logoutSuccessUrl) 
+
+## 4.3.4 CSRF 공격 방어하기
+- [x] [시나리오 생각해보기]
+* Cross-Site Request Forgery(크로스 사이트 요청 위조) 보안 공격에 대한 대비와 방어 코드의 구현이 필요하다고 생각해보자.
+* 사용자가 웹사이트에 로그인한 상태에서 악의적인 코드(사이트 간의 요청을 위조하여 공격)가 삽입된 페이지를 열면 공격 대상이 된다. 
+* 웹사이트에 자동으로 폼이 제출되고 이 사이트는 위조된 공격 명령이 믿을 수 있는 사용자로부터 제출된 것으로 판단하게 되어 공격에 노출된다.   
+
+1. 폼의 숨김 필드에 넣을 CSRF 토큰을 생성
+2. 해당 필드에 토큰을 넣은 후 나중에 서버에서 사용한다. 
+3. 이후 해당 폼이 제출될 때는 폼의 다른 데이터와 함께 토큰도 서버로 전송된다. 
+4. 서버에서는 이 토큰을 원래 생성 되었던 토큰과 비교하며 토큰이 일치하면 해당 요청의 처리가 허용된다. 
+5. 일치하지 않는다면 해당 폼이 토큰이 있다는 사실을 모르는 악의적인 웹사이트에서 제출된 것으로 간주
+
+##  시큐리티에서 내장된 CSRF 방어 기능
+* 기본으로 활성화되어 있어서 우리가 별도로 구성할 필요가 없다. 
+* 단지 CSRF 토큰을 넣을 _csrf라는 이름의 필드를 애플리케이션이 제출하는 폼에 포함시키면 된다. 
+* _csrf 라는 이름의 요청 속성에 넣으면 된다. 
+```java
+<input type="hidden" name="_csrf" th:value="${_csrf.token}"/>
+```
+* 스프링  MVC의 JSP 태그 라이브러리 또는 Thymeleaf를 사용하면 숨김 필드조차도 자동으로 생성됨 
+```java
+<form method="POST" th:action="@{/login}" id="loginForm">
+```
+
 
