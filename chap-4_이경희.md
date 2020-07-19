@@ -834,7 +834,6 @@ public String orderForm(@AuthenticationPrincipal User user, @ModelAttribute Orde
 [정리]
 - [x] 스프링 시큐리티 구성
 - [x] 커스텀 사용자 스토어 구성
-- [x] 사용자 스토어 구성
 - [x] 로그인 페이지 작성
 - [x] 인증된 사용자 정보 파악 
 
