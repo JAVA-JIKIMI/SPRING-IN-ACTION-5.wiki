@@ -825,7 +825,7 @@ public String orderForm(@AuthenticationPrincipal User user, @ModelAttribute Orde
 
 ```
 
-## 4.5 각 폼에 로그아웃 버튼 루가하고 사용자 정보 보여주기
+## 4.5 각 폼에 로그아웃 버튼 추가하고 사용자 정보 보여주기
 - 로그아웃 버튼과 사용자 정보를 보여주는 필드를 각 폼에 추가한다. 
 - 사용자가 타코를 생성할 수 있는 디자인 페이지로 이동하는 참조와 로그아웃 버튼을 홈페이지에 추가한다. 
 
