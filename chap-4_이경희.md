@@ -222,11 +222,6 @@ public interface PasswordEncoder {
 
 - 어떤 비밀번호 인코더를 사용하든 일단 암호화되어 데이터 베이스에 저장된 비밀번호는 해독되지 않는다.
 
-4.2.3 LDAP 기반 사용자 스토어 
-
-LDAP 이란 무엇인가요?
-
-LDAP(Lightweight Directory Access Protocol)
 
 ```java
 @Override
