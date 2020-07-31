@@ -1,10 +1,8 @@
 # 구성 속성 사용하기 :: 우리의 구성 속성 생성하기
 
-구성 속성은 빈의 속성일 뿐이며 스프링의 환경 추상화로부터 여러 가지 구성을 받기 위해 설계되었다.
+스프링 빈에서는 구성 속성들을 어떻게 사용할까?
 
-이러한 구성들을 사용한다는 것을 어떻게 빈에 나타낼 수 있을까?
-
-구성 속성의 올바른 주입을 지원하기 위해 스프링 부트는 @ConfigurationProperties 애노테이션을 제공한다.
+스프링 빈에 구성 속성을 주입하기 위해 스프링 부트는 @ConfigurationProperties 애노테이션을 제공한다.
 
 그리고 어떤 스프링 빈이건 이 애노테이션이 지정되면 해당 빈의 속성들이 스프링 환경의 속성으로부터 주입될 수 있다.
 
@@ -35,11 +33,9 @@ public interface OrderRepository extends CrudRepository<Order, Long> {
     List<Object> findByUserOrderByPlacedAtDesc(User user);
 }
 ```
-이 repository 메서드의 이름은 OrderByPlacedAtDesc 절을 사용해서 지정되었다.
+OrderByPlacedAtDesc에서 OrderBy는 결과를 정렬하는 기준이 되는 속성을 나타낸다.
 
-여기서 OrderBy 부분은 결과를 정렬하는 기준이 되는 속성을 나타낸다.
-
-그리고 제일 끝의 Desc는 내림차순 정렬이 실행되게 한다.
+그리고 제일 끝의 Desc는 결과를 내림차순으로 정렬되게 한다.
 ***
 orderForUser()는 사용자가 여러 번 주문을 했을 때 유용하게 사용할 수 있다.
 
@@ -196,6 +192,10 @@ taco:
 > export TACO_ORDERS_PAGESIZE = 10
 
 다음으로 구성 데이터를 속성 홀더에 설정하는 방법을 알아보자
+```
+속성 홀더란?
+구성 속성 값을 관리하는 클래스﻿
+```
 
 ### 구성 속성 홀더 정의하기
 
