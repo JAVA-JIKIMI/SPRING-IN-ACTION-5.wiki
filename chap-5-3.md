@@ -115,3 +115,79 @@ spring:
       - audit
       - ha
 ```
+한편, 스프링 애플리케이션에서 조건별로 구성 속성을 설정할 때만 프로파일이 유용한 것은 아니다.
+
+지금부터는 활성화 프로파일에 빈을 선언하는 방법을 알아보자.
+
+### 프로파일을 사용해서 조건별로 빈 생성하기
+서로 다른 프로파일 각각에 적합한 빈들을 제공하는 것이 유용할 때가 있다.
+
+일반적으로 자바 구성 클래스에 선언된 빈은 활성화되는 프로파일과는 무관하게 생성된다.
+
+그러나 특정 프로파일이 활성화될 때만 생성되어야 하는 빈들이 있다고 가정해보자.
+
+이때 @Profile 애노테이션을 사용하면 지정된 프로파일에만 적합한 빈들을 생성할 수 있다.
+***
+예를 들어, TacoCloudApplication에는 CommandLineRunner 빈이 선언되어 있다.
+
+그리고 애플리케이션이 시작될 때마다 식자재 데이터를 내장 DB에 로드하기 위해 CommandLineRunner 빈이 사용된다. 
+
+프로덕션 환경에서는 비활성화하는 것이 나을 것이다.
+
+이때 CommandLineRunner 빈 메서드에 @Profile을 지정하면 프로덕션 환경에서 식자재 데이터가 로드되는 것을 방지할 수 있다.
+```java
+@Bean
+@Profile("dev")
+public CommandLineRunner dataLoader(IngredientRepository repo) {
+    return new CommandLineRunner() {
+        @Override
+        public void run(String... args) throws Exception {
+            repo.save(new Ingredient("FLTO", "Flour Tortilla", Ingredient.Type.WRAP));
+            repo.save(new Ingredient("COTO", "Corn Tortilla", Ingredient.Type.WRAP));
+            repo.save(new Ingredient("GRBF", "Ground Beef", Ingredient.Type.PROTEIN));
+            repo.save(new Ingredient("CARN", "Carnitas", Ingredient.Type.PROTEIN));
+            repo.save(new Ingredient("TMTO", "Diced Tomatoes", Ingredient.Type.VEGGIES));
+            repo.save(new Ingredient("LETC", "Lettuce", Ingredient.Type.VEGGIES));
+            repo.save(new Ingredient("CHED", "Cheddar", Ingredient.Type.CHEESE));
+            repo.save(new Ingredient("JACK", "Monterrey Jack", Ingredient.Type.CHEESE));
+        }
+    };
+}
+```
+또는 dev 프로파일이나 qa 프로파일 중 하나가 활성화될 때에는 원하는 프로파일을 추가하면 된다. 
+```java
+@Profile({"dev", "qa"})
+```
+혹은 이렇게 지정할 수도 있다.
+```java
+@Profile("!prod")
+```
+@Profile은 @Configuration이 지정된 클래스 전체에 대해 사용할 수도 있다.
+
+예를 들어, DevelopmentConfig라는 이름의 구성 클래스로 
+
+CommandLineRunner 빈을 주입할 때 다음과 같이 @Profile을 지정할 수 있다.
+```java
+package tacos;
+/*
+ * @USER JungHyun
+ * @DATE 2020-07-31
+ * @DESCRIPTION
+ */
+
+import org.springframework.boot.CommandLineRunner;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Profile;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import tacos.data.IngredientRepository;
+import tacos.data.UserRepository;
+
+@Profile({"!prod", "!qa"})
+public class DevelopmentConfig {
+    @Bean
+    public CommandLineRunner dataLoader(IngredientRepository repo, UserRepository userRepo, PasswordEncoder encoder) {
+        ...
+    }
+}
+```
+이 경우는 prod 프로파일과 qa 프로파일 모두 활성화되지 않을 때만 CommandLineRunner 빈이 생성된다.
