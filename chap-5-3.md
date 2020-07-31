@@ -73,3 +73,45 @@ logging:
     tacos: WARN
 ```
 spring.profiles를 지정하지 않은 DEBUG 속성은 모든 프로파일에 기본 공통으로 적용된다.
+
+### 프로파일 활성화하기
+
+프로파일 특정 속성들의 설정은 해당 프로파일이 활성화되어야 유효하다.
+
+그렇다면 어떻게 프로파일을 활성화할 수 있을까? spring.profiles.active 속성에 지정하면 된다.
+```yml
+spring:
+  profiles:
+    active:
+      - prod
+```
+하지만 이것은 여러 활성화 방법 중 가장 좋지 않은 방법이다.
+
+활성화를 하드코딩하게 되기 때문에 특정 속성을 개발 속성과 분리시킬 수 없다.
+
+이 방법 대신 환경 변수를 사용해서 활성화 프로파일을 설정하는 것이 더 나은 방법이다.
+
+> export SPRING_PROFILES_ACTIVE=prod
+
+하지만 이렇게 하면 해당 컴퓨터에 배포되는 모든 애플리케이션에 prod 프로파일이 활성화된다는 단점이 있다.
+
+실행 가능한 JAR 파일로 애플리케이션을 실행한다면, 다음과 같이 명령행 인자로 활성화 프로파일을 설정한다. 
+
+그러면 애플리케이션 별로 활성화를 설정할 수 있다.
+
+> java -jar taco-cloud.jar --spring.profiles.active=prod
+
+spring.profiles.active 속성에는 여러 개의 프로파일이 포함될 수 있다.
+
+> java -jar taco-cloud.jar --spring.profiles.active=prod,audit,ha
+
+YAML에서는 다음과 같이 지정하면 된다.
+
+```yaml
+spring:
+  profiles:
+    active:
+      - prod
+      - audit
+      - ha
+```
