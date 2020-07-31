@@ -27,3 +27,13 @@
 자바 기반 구성에서 @Bean 애노테이션이 지정된 메서드는 사용하는 빈의 인스턴스를 생성하고 속성 값도 설정한다.
 
 예를 들어, 스프링에 내장된 H2 DB를 DataSource로 선언하는 다음의 @Bean을 보자.
+```java
+@Bean
+public DataSource dataSource() {
+    return new EmbeddedDatabaseBuilder()
+            .setType(EmbeddedDatabaseType.H2)
+            .addScript("schema.sql")
+            .addScript("user_data.sql","ingredient_data.sql")
+            .build();
+}
+```
