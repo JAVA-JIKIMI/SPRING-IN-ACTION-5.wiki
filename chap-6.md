@@ -1,6 +1,6 @@
-2부의 6장-9장은 스프링 애플리케이션을 다른 애플리케이션과 통합하는 데 도움을 주는 주제를 다룹니다.
+2부의 6장-9장은 스프링 애플리케이션을 다른 애플리케이션과 통합하는 데 도움을 주는 주제를 다룬다.
 
-6장에서는 스프링에서 REST API를 작성하는 방법을 살펴보면서 2장에서 시작했던 스프링 MVC를 더 폭넓게 다룰 것입니다. 
+6장에서는 스프링에서 REST API를 작성하는 방법을 살펴보면서 2장에서 시작했던 스프링 MVC를 더 폭넓게 다룰 것이다. 
 
 ---
 
@@ -12,28 +12,34 @@
 
 ---
 
-이번 장에서...
+이번 장에서는...
 
-스프링을 사용해 타코 클라우드 앱에 REST API를 제공
+스프링을 사용해 타코 클라우드 앱에 REST API를 제공한다.
+
+- rest controller를 작성
+- 하이퍼미디어를 사용해 API에서 url 목록을 받아온다
+- 데이터 기반 서비스 활성화
+
+II의 내용은 III에서 더 간단한 코드로 대체된다. 하이퍼링크가 어떻게 동작하는지 구조를 살펴본다고 생각하자.
 
 # I. REST 컨트롤러 작성하기
 
 > 앵귤러 클라이언트 코드로 HTTP 요청을 통해 REST API로 통신
 
-이번 장에서는 앵귤러 기반의 UI와 통신하는 REST API를 생성합니다. (추후, 2장에서 생성했던 서버 생성 페이지를 앵귤러 프레임워크, SPA로 대체하게 됩니다.)
+이번 장에서는 앵귤러 기반의 UI와 통신하는 REST API를 생성하자. (추후, 2장에서 생성했던 서버 생성 페이지를 앵귤러 프레임워크, SPA로 대체하게 된다.)
 
-이 책의 목적은 앵귤러를 배우는게 아니므로 백엔드 스프링 코드에 초점을 두고, 앵귤러는 작동을 위한 간단한 코드만 구현합니다.
+이 책의 목적은 앵귤러를 배우는게 아니므로 백엔드 스프링 코드에 초점을 두고, 앵귤러는 작동을 위한 간단한 코드만 구현할 것이다.
 
 **SPA (Single Page Application)**
-- MPA(Multi-Page Application)와 반대되는 개념입니다.
-- 프리젠테이션 계층이 백엔드 처리와 독립적입니다.
-- 따라서, 같은 백엔드 기능으로 여러 사용자 인터페이스(ex. 모바일앱, PC웹)을 개발할 수 있습니다.
+- MPA(Multi-Page Application)와 반대되는 개념
+- 프리젠테이션 계층이 백엔드 처리와 독립적
+- 따라서, 같은 백엔드 기능으로 여러 사용자 인터페이스(ex. 모바일앱, PC웹)을 개발할 수 있다.
 - 또한 다른 애플리케이션과 통합할 수 있는 기회도 제공합니다.
 - 모든 애플리케이션이 이와 같은 유연성을 필요로 하는 것은 아니므로 웹페이지에 정보를 보여주는게 전부라면 MPA가 간단할 수 있습니다.
 
 2장에서 @GetMapping, @PostMapping 을 사용해서 서버에서 데이터를 가져오거나 전송했는데,
 
-REST API에도 여전히 위 애너테이션을 사용합니다. 또한 Spring MVC는 다양한 타입의 HTTP 요청에 사용되는 애너테이션을 제공합니다.
+REST API에도 여전히 위 애너테이션을 사용합니다. 또한 Spring MVC는 다양한 타입의 HTTP 요청에 사용되는 어노테이션을 제공한다.
 
 [스프링 MVC의 HTTP 요청-처리 어노테이션](https://www.notion.so/29fa9405ab4143498e55fb85adc95dd1)
 
@@ -41,7 +47,7 @@ REST API에도 여전히 위 애너테이션을 사용합니다. 또한 Spring M
 
 가장 최근에 생성된 타코를 가져오는 간단한 REST 엔드포인트를 작성해보겠다.
 
-### ***recents.component.ts***
+***recents.component.ts***
 
 최근에 생성된 타코를 **보여**주는 코드(RecentTacosComponent)는 아래와 같다.
 
@@ -74,7 +80,7 @@ export class RecentTacosComponent implements OnInit {
 }
 ```
 
-### ***DesignTacoController.java***
+***DesignTacoController.java***
 
 이제 앵귤러 컴포넌트가 수행하는 design/recent 의 GET 요청을 수행하는 엔드포인트 코드를 살펴보자.
 
@@ -82,27 +88,7 @@ export class RecentTacosComponent implements OnInit {
 
 ```java
 package tacos.web.api;
-
-import java.util.Optional;
-
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Sort;
-import org.springframework.hateoas.EntityLinks;
-import org.springframework.http.HttpStatus;
-import org.springframework.web.bind.annotation.CrossOrigin;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-//end::recents[]
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-//tag::recents[]
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.ResponseStatus;
-import org.springframework.web.bind.annotation.RestController;
-
-import tacos.Taco;
-import tacos.data.TacoRepository;
+// import 생략
 
 @RestController
 @RequestMapping(path="/design",                      // <1>
@@ -831,10 +817,10 @@ curl "localhost:8080/api/tacos?sort=createdAt,desc&page=0&size=12"  // 최근 �
 
 @RestController를 사용해 REST가 자동생성하는 엔드포인트에 우리 나름의 엔드포인트를 보충할 수 있다.
 
-**커스텀 엔드포인트의 2가지의 고려할 점**
+**커스텀 엔드포인트의 2가지 고려할 점**
 
-- 우리 엔드포인트 컨트롤러는 Spring Data REST의 기본경로로 매핑되지 않는다. 같게 할 수도 있는데, 나중에 기본경로가 수정되면 또 어긋나게 된다. 다시 맞추어야 한다.
-- 우리 컨트롤러에 정의한 엔드포인트는 스프링 데이터 REST 엔드포인트에서 반환되는 리소스의 하이퍼링크에 자동으로 포함되지 않는다. (Spring Data REST가 자동으로 만든 hyperlink에 사용자가 만든 api가 포함되지 않는다.)
+1. 우리 엔드포인트 컨트롤러는 Spring Data REST의 기본경로로 매핑되지 않는다. 같게 할 수도 있는데, 나중에 기본경로가 수정되면 또 어긋나게 된다. 다시 맞추어야 한다.
+2. 우리 컨트롤러에 정의한 엔드포인트는 스프링 데이터 REST 엔드포인트에서 반환되는 리소스의 하이퍼링크에 자동으로 포함되지 않는다. (Spring Data REST가 자동으로 만든 hyperlink에 사용자가 만든 api가 포함되지 않는다.)
 
 .
 
@@ -884,7 +870,7 @@ public class RecentTacosController {
 
 ## 4. 커스텀 하이퍼링크를 스프링 데이터 엔드포인트에 추가하기
 
-여서는 두번째 문제에 대한 해결책을 제시한다. 
+여기서는 두번째 문제에 대한 해결책을 제시한다. 
 
 사용자가 만든 rest 접점을 spring이 자동생성한 hyperlink를 추가하려면 RepresentationModelProcessor 이라는 bean를 생성해서 링크를 추가해야 한다.
 
@@ -912,10 +898,14 @@ public class SpringDataRestConfiguration {
 }
 ```
 
-- 위의 소스는 별도의 configuration 파일을 만들어 bean을 생성하는 부분이다.
+이 빈은 익명 이너클래스를 사용했다. 스프링 HATEOAS는 ResourcesProcessor 타입의 빈을 적절한 자원에 적용한다. 
 
-이 tacoProcess 빈생성 메소드는 RepresentationModelProcessor<PagedModel<EntityModel<Taco>>> 빈객체를 생성한다. RepresentationModelProcessor 클래스는 process 메소드를 가지는데 이 메소드의 인자로 Sping Data REST가 Taco클래스를 분석하여 EntityModel로 생성한 후 페이징을 위해서 PagedModel로 한번더 감싼 객체를 가지고 온다.
+지금같은 경우엔 가장 최근에 생성된 타코에 대한 링크를 받는다.
 
-메소드 내부에서는 Data REST가 자동으로 분석하여 저장한 EntityModel<Taco>의 링크정보에 하나의 경로를 더 추가하여 돌려준다.
+# Summary
 
-이 객체는 익명 내부 클래스로 구현되었다. EnittyLInks는 경로를 만들어주는 객체로 이미 bean으로 등록되어 있으므로 인자로 받아와서 해당 링크를 만드는 데 사용되었다.
+- Spring MVC로 REST 엔드포인트를 생성할 수 있다.
+- 컨트롤러 핸들러 메서드는 @ResponseBody를 붙이거나, ResponseEntity 객체를 리턴해 리스폰스바디에 데이터를 담을 수 있다.
+- @RestController는 Rest컨트롤러에서 @ResponseBody를 생략할 수 있게 해준다.
+- Spring HATEOAS는 자원의 하이퍼링킹을 가능하게 해준다.
+- 스프링 데이터 리포지터리는 스프링 데이터 REST를 사용해 자동으로 REST API를 노출시킨다.
