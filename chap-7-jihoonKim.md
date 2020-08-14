@@ -1,3 +1,4 @@
+
 ## 7. REST 서비스 이용하기
 
 ### 7장에서 배우는 내용
@@ -12,7 +13,7 @@
   |------|---|
   | delete(..) | 지정된 URL의 리소스에 HTTP DELETE 요청을 수행한다.|
   | exchange(..) | 지정된 HTTP 메서드를 URL에 대해 실행하며, Response body와 연결되는 객체를 포함하는 responseEntity를 반환한다. |
-  | execute(..) | 지정된 HTTP 메서드를 URL에 대해 실행하며, Response body 연결되는 객체를 반환한다.|
+  | execute(..) | 지정된 HTTP 메서드를 URL에 대해 실행하며, Response body와 연결되는 객체를 반환한다.|
   | getForEntity(..) | HTTP GET 요청을 전송하며, Response body와 연결되는 객체를 포함하는 ResponseEntity를 반환한다. |
   | getForObject(..) | HTTP GET 요청을 전송하며, Response body와 연결되는 객체를 반환한다. |
   | headForHeaders(..) | HTTP HEAD 요청을 전송하며, 지정된 리소스 URL의 HTTP 헤더를 반환한다. |
@@ -42,7 +43,8 @@
   public RestTemplate restTemplate() {
       return new RestTemplate();
   }
-  ```
+  ```  
+<br>
 
 #### 7.1.1. 리소스 가져오기(GET)
 다음 코드는 RestTemplate을 사용해서 특정 ID를 갖는 Ingredient 객체를 가져온다.  
@@ -86,8 +88,9 @@ public Ingredient getIngredientById(String ingredientId) {
   - 클라이언트가 이외에 추가로 필요한 것이 있다면 getForEntity를 사용할 수 있다.
 
 <br>
+
 getForEntity()는 getForObject()와 같은 방법으로 동작하지만, 응답 결과를 나타내는 도메인 객체를 반환하는 대신 도메인 객체를 포함하는 ResponseEntity 객체를 반환한다.  
-ResponseEntity에는 Response 헤더와 같은 더 상세한 응답 콘텐츠가 포함될 수 있다.
+ResponseEntity에는 Response 헤더와 같은 더 상세한 응답 콘텐츠가 포함될 수 있다.  
 ```java
 public Ingredient getIngredientById(String ingredientId) {
     ResponseEntity<Ingredient> responseEntity =
@@ -100,7 +103,7 @@ public Ingredient getIngredientById(String ingredientId) {
 ```
 - getForEntity() 메서드는 getForObject()와 동일한 매개변수를 갖도록 오버로딩되어 있다.  
   따라서 URL 변수들을 가변 인자 리스트나 URI 객체로 전달하여 getForEntity()를 호출할 수 있다.
-
+<br>
 
 #### 7.1.2. 리소스에 쓰기(PUT)
 다음 코드는 RestTemplate을 사용해서 특정 ID를 갖는 Ingredient 객체를 가져온다.
@@ -114,7 +117,9 @@ public void updateIngredientById(Ingredient ingredientId) {
 }
 ```
   - 여기서 URL은 문자열로 지정되었고 인자로 전달되는 Ingredient 객체의 id 속성 값으로 교체되는 플레이스홀더를 갖는다.
-  - put() 메서드는 Ingredient 객체 자체를 전ㅅ농하며, 반환 타입은 void라서 반환값 처리할 필요는 없다.
+  - put() 메서드는 Ingredient 객체 자체를 전ㅅ농하며, 반환 타입은 void라서 반환값 처리할 필요는 없다.  
+<br>
+
 
 #### 7.1.3. 리소스 삭제하기(DELETE)
 ```java
@@ -126,6 +131,7 @@ public void deleteIngredient(Ingredient ingredientId) {
 ```
   - 문자열로 지정된 URL과 URL 변수 값만 delete()의 인자로 전달한다.
   - 다른 메서드와 마찬가지로, URL은 Map으로 된 URL 매개변수나 URL 객체로 지정될 수 있다.
+<br>
 
 #### 7.1.4. 리소스 데이터 추가하기(POST)
 ```java
@@ -134,9 +140,9 @@ public Ingredient createIngredient(Ingredient ingredientId) {
                               ingredient, Ingredient.class);
 }
 ```
-- POST 요청이 수행된 후 새로 생성된 Ingredient 리소스를 반환받을 수 있다.
-- 문자열 URL과 서버에 전송될 객체 및 이 객체의 타입(리소스 body의 데이터와 연관된)을 이자로 받는다.
-- URL 변수값을 갖는 Map이나 URL을 대체할 가변 매개변수 리스트를 네 번째 매개변수로 전달 가능하다.
+  - POST 요청이 수행된 후 새로 생성된 Ingredient 리소스를 반환받을 수 있다.
+  - 문자열 URL과 서버에 전송될 객체 및 이 객체의 타입(리소스 body의 데이터와 연관된)을 이자로 받는다.
+  - URL 변수값을 갖는 Map이나 URL을 대체할 가변 매개변수 리스트를 네 번째 매개변수로 전달 가능하다.
 
 ```java
 public URI createIngredient(Ingredient ingredient) {
@@ -162,19 +168,21 @@ API에서 하이퍼링크를 포함해야 한다면 RestTempate은 도움이 안
 (더 상세한 리소스 데이터를 가져와서 그 안에 포함된 콘텐츠와 링크를 사용할 수 도 있지만, 간단하지는 않다)
 
 ### 7.2. Traverson으로 REST API 사용하기
-- Traverson은 스프링 데이터 HATEOAS에 같이 제공되며, 스프링 애플리케이션에서 하이퍼 미디어 API를 사용할 수 있는 솔루션이다.
+Traverson은 스프링 데이터 HATEOAS에 같이 제공되며, 스프링 애플리케이션에서 하이퍼 미디어 API를 사용할 수 있는 솔루션이다.
 - 자바 기반의 라이브러리
 - '돌아다닌다(Traverse on)'의 의미로, 여기서는 관계 이름으로 원하는 API를 (이동하며) 사용할 것이다.
+<br>
 
-- Traversion을 사용할 때는 우선 해당 API의 기본 URI를 갖는 객체를 생성해야 한다.
+Traversion을 사용할 때는 우선 해당 API의 기본 URI를 갖는 객체를 생성해야 한다.
   ```java
   Traverson traverson = new Traverson(
       URI.create("http://localhost:8080/api"), MediaTypes.HAL_JSON);
   ```
 - Traverson에는 URL만 지정하면 되고, 이후부터는 각 링크의 관계 이름으로 API를 사용한다.
-- Traverson 생성자에는 해당 API가 HAL 스타일의 하이퍼링크를 갖는 JSON 응답을 생선한다는 것을 인자로 지정할 수 있다.
-  - 이 인자를 지정하는 이윤느 수신되는 리소스 데이터를 분석하는 방법을 Traverson이 알 수 있게 하기 위함이다.
-- 어디서는 Traverson이 필요할 때는 Traverson 객체를 생성하거나, 주입되는 빈으로 선언할 수 있다.
+- Traverson 생성자에는 해당 API가 HAL 스타일의 하이퍼링크를 갖는 JSON 응답을 생성한다는 것을 인자로 지정할 수 있다.  
+  - 이 인자를 지정하는 이유는 수신되는 리소스 데이터를 분석하는 방법을 Traverson이 알 수 있게 하기 위함이다.
+- 어디서든 Traverson이 필요할 때 Traverson 객체를 생성하거나, 주입되는 빈으로 선언할 수 있다.
+<br>
   
 ```java
 // 모든 식자재 리스트 가져오기
@@ -198,6 +206,8 @@ public Iterable<Ingredient> getAllIngredientsWithTraverson() {
   	- Resources<Ingredient> 타입의 객체로 읽어 들여야 하는데, 자바에서는 런타임 시에 제네릭 타입의 타입 정보(<Ingredient>)가 소거되어 리소스 타입을 지정하기 어렵다.
 	- ParameterizedTypeReference를 생성하면 리소스 타입을 지정할 수 있다.
 
+<br>
+
 ```java
 // 가장 최근에 생성된 타코들 가져오기
 public Iterable<Taco> getRecentTacosWithTraverson() {
@@ -218,12 +228,14 @@ public Iterable<Taco> getRecentTacosWithTraverson() {
 }
 ```
   - tacos 링크 다음 recents 링크를 따라간다.
+<br>
 
+Traverson을 사용하면 HATEOAS가 활성화된 API를 이동하면서 해당 API의 리소스를 쉽게 가져올 수 있다.  
+Traverson은 API에 리소스를 쓰거나 삭제하는 메서드를 제공하지 않는다(RestTemplate은 리소스를 쓰거나 삭제할 수 있지만, API 이동이 어렵다).  
+API의 이동과 리소스의 변경 또는 삭제 모두를 해야 한다면 RestTemplate과 Traverson을 함께 사용해야 한다.  
+Traverson은 새로운 리소스가 생성될 링크로 이동할 때도 사용할 수 있으며, 이동한 다음 해당 링크를 RestTemplate에 지정하여 HTTP 요청이 가능하다.
 
-- Traverson을 사용하면 HATEOAS가 활성화된 API를 이동하면서 해당 API의 리소스를 쉽게 가져올 수 있다. 
-- Traverson은 API에 리소스를 쓰거나 삭제하는 메서드를 제공하지 않는다(RestTemplate은 리소스를 쓰거나 삭제할 수 있지만, API 이동이 어렵다).
-- API의 이동과 리소스의 변경 또는 삭제 모두를 해야 한다면 RestTemplate과 Traverson을 함께 사용해야 한다.
-- Traverson은 새로운 리소스가 생성될 링크로 이동할 때도 사용할 수 있으며, 이동한 다음 해당 링크를 RestTemplate에 지정하여 HTTP 요청이 가능하다.
+<br>
 
 ```java
 // 새로운 식자재(Ingredient 객체) 추가
@@ -240,7 +252,7 @@ public Ingredient addIngredient(Ingredient ingredient) {
   - ingredients 링크를 따라간 후에 asLink()를 호출하여 ingredients 링크 자체를 요청한다.
   - getHref()를 호출하여 이 링크의 URL을 가져온다.
   - 가져온 URL을 매개변수로 하여 RestTempate 인스턴스의 postForObject()를 호출 및 새로운 식자재를 추가할 수 있다.
-
+<br>
 
 
 ### 요약
