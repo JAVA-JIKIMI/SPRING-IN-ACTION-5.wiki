@@ -1,8 +1,8 @@
 ## 7. REST 서비스 이용하기
 
 ### 7장에서 배우는 내용
-- RestTemplate을 사용해서 REST API 사용하기
-- Traverson을 사용해서 하이퍼미디어 API 이동하기
+> - RestTemplate을 사용해서 REST API 사용하기
+> - Traverson을 사용해서 하이퍼미디어 API 이동하기
 
 ### 7.1. RestTemplate으로 REST 엔드포인트 사용하기
 
@@ -40,62 +40,62 @@
   ```java
   @Bean
   public RestTemplate restTemplate() {
-  	return new RestTemplate();
+      return new RestTemplate();
+  }
   ```
 
 #### 7.1.1. 리소스 가져오기(GET)
 다음 코드는 RestTemplate을 사용해서 특정 ID를 갖는 Ingredient 객체를 가져온다.  
-HATEOAS가 활성화되지 않았다면 getForObject()로 식자재(ingredient)를 가져올 수 있다.
+HATEOAS가 활성화되지 않았다면 getForObject()로 식자재(ingredient)를 가져올 수 있다.  
 ```java
 public Ingredient getIngredientById(String ingredientId) {
-	return rest.getForObject("http://localhost:8080/ingredients/{id}",
-					 		 Ingredient.class, ingredientId);
+    return rest.getForObject("http://localhost:8080/ingredients/{id}",
+                             Ingredient.class, ingredientId);
 }
 ```
   - getForObject()에 전달된 ingredientId 매개변수는 지정된 URL의 {id} 플레이스 홀더에 사용된다.
   - 이 예에는 하나의 변수만 있지만, 변수 매개변수들은 주어진 순서대로 플레이스홀더에 지정된다.
-  - getForObject()의 2 번째 매개변수는 응답이 바인딩되는 타입이다. 여기서는 JSON 형식인 응답 데이터가 객체로 역직렬화되어 반환된다.
-
+  - getForObject()의 2 번째 매개변수는 응답이 바인딩되는 타입이다. 여기서는 JSON 형식인 응답 데이터가 객체로 역직렬화되어 반환된다.  
+<br>
 
 Map을 사용해서 URL 변수들을 지정할 수 있다.
 ```java
 public Ingredient getIngredientById(String ingredientId) {
-	Map<String, String> urlVariables = new HashMap<>();
-	urlVariables.put("id", ingredientId);
-	return rest.getForObject("http://localhost:8080/ingredients/{id}",
-						 	 Ingredient.class, urlVariables);
+    Map<String, String> urlVariables = new HashMap<>();
+    urlVariables.put("id", ingredientId);
+    return rest.getForObject("http://localhost:8080/ingredients/{id}",
+                             Ingredient.class, urlVariables);
 }
 ```
   - 요청이 수행될 때 {id} 플레이스홀더는 키가 id인 Map 항목 값(ingredientId 값)으로 교체된다.
-
+<br>
 
 URI 매개변수를 사용할 때는 URI 객체를 구성하여 getForObject()를 호출해야 한다.
 ```java
 public Ingredient getIngredientById(String ingredientId) {
-	Map<String, String> urlVariables = new HashMap<>();
-	urlVariables.put("id", ingredientId);
-	URI url = UriComponentsBuilder
-			  .fromHttpUrl("http://localhost:8080/ingredients/{id}")
-			  .build(urlVariables);
-	return rest.getForObject(url, Ingredient.class);
+    Map<String, String> urlVariables = new HashMap<>();
+    urlVariables.put("id", ingredientId);
+    URI url = UriComponentsBuilder
+              .fromHttpUrl("http://localhost:8080/ingredients/{id}")
+              .build(urlVariables);
+    return rest.getForObject(url, Ingredient.class);
 }
 ```
   - URI 객체는 URL 문자열 명세로 생성되며, 이 문자열의 {id} 플레이스홀더는 Map 항목 값으로 교체된다.
   - getForObject() 메서드는 리소스로 도메인 객체만 가져와서 응답 결과로 반환한다.
   - 클라이언트가 이외에 추가로 필요한 것이 있다면 getForEntity를 사용할 수 있다.
 
-
+<br>
 getForEntity()는 getForObject()와 같은 방법으로 동작하지만, 응답 결과를 나타내는 도메인 객체를 반환하는 대신 도메인 객체를 포함하는 ResponseEntity 객체를 반환한다.  
 ResponseEntity에는 Response 헤더와 같은 더 상세한 응답 콘텐츠가 포함될 수 있다.
-
 ```java
 public Ingredient getIngredientById(String ingredientId) {
-	ResponseEntity<Ingredient> responseEntity =
-		rest.getForEntity("http://localhost:8080/ingredients/{id}",
-						  Ingredient.class, ingredientId);
-	log.info("Fetched time: " + 
-			 responseEntity.getHeaders().getDate());
-	return responseEntity.getBody();
+    ResponseEntity<Ingredient> responseEntity =
+        rest.getForEntity("http://localhost:8080/ingredients/{id}",
+                          Ingredient.class, ingredientId);
+    log.info("Fetched time: " + 
+             responseEntity.getHeaders().getDate());
+    return responseEntity.getBody();
 }
 ```
 - getForEntity() 메서드는 getForObject()와 동일한 매개변수를 갖도록 오버로딩되어 있다.  
@@ -120,8 +120,8 @@ public void updateIngredientById(Ingredient ingredientId) {
 ```java
 // 특정 식자재 삭제
 public void deleteIngredient(Ingredient ingredientId) {
-	rest.delete("http://localhost:8080/ingredients/{id}",
-                    ingredient.getId());
+    rest.delete("http://localhost:8080/ingredients/{id}",
+                ingredient.getId());
 }
 ```
   - 문자열로 지정된 URL과 URL 변수 값만 delete()의 인자로 전달한다.
@@ -130,8 +130,8 @@ public void deleteIngredient(Ingredient ingredientId) {
 #### 7.1.4. 리소스 데이터 추가하기(POST)
 ```java
 public Ingredient createIngredient(Ingredient ingredientId) {
-	return rest.postForObject("http://localhost:8080/ingredients/{id}",
-							  ingredient, Ingredient.class);
+    return rest.postForObject("http://localhost:8080/ingredients/{id}",
+                              ingredient, Ingredient.class);
 }
 ```
 - POST 요청이 수행된 후 새로 생성된 Ingredient 리소스를 반환받을 수 있다.
@@ -140,20 +140,20 @@ public Ingredient createIngredient(Ingredient ingredientId) {
 
 ```java
 public URI createIngredient(Ingredient ingredient) {
-	return rest.postForLocation("http://localhost:8080/ingredients",
-								ingredient, Ingredient.class);
+    return rest.postForLocation("http://localhost:8080/ingredients",
+                                ingredient, Ingredient.class);
 ```
   - postForObject()와 동일하게 작동하지만, 리소스 객체 대신 새로 생성된 리소스의 URI를 반환 받는다.
   - 반환된 URI는 해당 Response의 Location 헤더에서 얻는다.
 
 ```java
 public Ingredient createIngredient(Ingredient ingredient) {
-	ResponseEntity<Ingredient> responseEntity =
-		rest.postForEntity("http://localhost:8080/ingredients",
-						   ingredient, Ingredient.class);
-	log.info("New resource created at " +
-			 responseEntity.getHeaders().getLocation());
-	return responseEntity.getBody();
+    ResponseEntity<Ingredient> responseEntity =
+        rest.postForEntity("http://localhost:8080/ingredients",
+                           ingredient, Ingredient.class);
+    log.info("New resource created at " +
+             responseEntity.getHeaders().getLocation());
+    return responseEntity.getBody();
 }
 ```
   - 리소스 객체와 새로 생성된 리소스의 URI 모두 필요할 때 사용할 수 있다.
@@ -169,7 +169,7 @@ API에서 하이퍼링크를 포함해야 한다면 RestTempate은 도움이 안
 - Traversion을 사용할 때는 우선 해당 API의 기본 URI를 갖는 객체를 생성해야 한다.
   ```java
   Traverson traverson = new Traverson(
-  	URI.create("http://localhost:8080/api"), MediaTypes.HAL_JSON);
+      URI.create("http://localhost:8080/api"), MediaTypes.HAL_JSON);
   ```
 - Traverson에는 URL만 지정하면 되고, 이후부터는 각 링크의 관계 이름으로 API를 사용한다.
 - Traverson 생성자에는 해당 API가 HAL 스타일의 하이퍼링크를 갖는 JSON 응답을 생선한다는 것을 인자로 지정할 수 있다.
@@ -179,16 +179,16 @@ API에서 하이퍼링크를 포함해야 한다면 RestTempate은 도움이 안
 ```java
 // 모든 식자재 리스트 가져오기
 public Iterable<Ingredient> getAllIngredientsWithTraverson() {
-	ParameterizedTypeReference<Resources<Ingredient>> ingredientType =
-		new ParameterizedTypeReference<Resources<Ingredient>>() {};
+    ParameterizedTypeReference<Resources<Ingredient>> ingredientType =
+        new ParameterizedTypeReference<Resources<Ingredient>>() {};
 
-	Resources<Ingredient> ingredientRes = traverson
-										  .follow("ingredients")
-										  .toObject(ingredientType);
+    Resources<Ingredient> ingredientRes = traverson
+                                          .follow("ingredients")
+                                          .toObject(ingredientType);
 	
-	Collection<Ingredient> ingredients = ingredientRes.getContent();
+    Collection<Ingredient> ingredients = ingredientRes.getContent();
 	
-	return ingredients;
+    return ingredients;
 }
 ```
   - 각 ingredients 링크들은 해당 식자재 리소스를 링크하는 href 속성을 가지므로 그 링크를 따라가면 된다.
@@ -204,17 +204,17 @@ public Iterable<Taco> getRecentTacosWithTraverson() {
     ParameterizedTypeReference<Resources<Taco>> tacoType =
         new ParameterizedTypeReference<Resources<Taco>>() {};
 
-	Resources<Taco> tacoRes = traverson
-							  .follow("tacos")
-							  .follow("recents")
-							  .toObject(tacoType);
+    Resources<Taco> tacoRes = traverson
+                              .follow("tacos")
+                              .follow("recents")
+                              .toObject(tacoType);
 
-//	Alternatively, list the two paths in the same call to follow()
-//		Resources<Taco> tacoRes = traverson
-//								  .follow("tacos", "recents")
-//								  .toObject(tacoType);
+//  Alternatively, list the two paths in the same call to follow()
+//  Resources<Taco> tacoRes = traverson
+//                            .follow("tacos", "recents")
+//                            .toObject(tacoType);
 
-	return tacoRes.getContent();
+    return tacoRes.getContent();
 }
 ```
   - tacos 링크 다음 recents 링크를 따라간다.
@@ -228,13 +228,13 @@ public Iterable<Taco> getRecentTacosWithTraverson() {
 ```java
 // 새로운 식자재(Ingredient 객체) 추가
 public Ingredient addIngredient(Ingredient ingredient) {
-	String ingredientsUrl = traverson
-							.follow("ingredients")
-							.asLink()
-							.getHref();
-	return rest.postForObject(ingredientsUrl,
-							  ingredient,
-							  Ingredient.class);
+    String ingredientsUrl = traverson
+                            .follow("ingredients")
+                            .asLink()
+                            .getHref();
+    return rest.postForObject(ingredientsUrl,
+                              ingredient,
+                              Ingredient.class);
 }
 ```
   - ingredients 링크를 따라간 후에 asLink()를 호출하여 ingredients 링크 자체를 요청한다.
