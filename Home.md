@@ -14,3 +14,4 @@ Welcome to the SPRING-IN-ACTION-5 wiki!
 * [[chap 5] 구성 속성 사용하기 @유정현](https://github.com/JAVA-JIKIMI/SPRING-IN-ACTION-5/wiki/chap-5)
 * [[chap 6] REST 서비스 생성하기 @박효원](https://github.com/JAVA-JIKIMI/SPRING-IN-ACTION-5/wiki/chap-6)
 * [[chap 7] REST 서비스 사용하기 @김지훈](https://github.com/JAVA-JIKIMI/SPRING-IN-ACTION-5/wiki/chap-7)
+* [[chap 7] 비동기 메세지 전송하기 @이승민](https://github.com/JAVA-JIKIMI/SPRING-IN-ACTION-5/wiki/chap-8)
