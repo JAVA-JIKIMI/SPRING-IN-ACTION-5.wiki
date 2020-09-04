@@ -6,7 +6,7 @@
 
 동기 workflow
 
-![chapter%208%200731a2d637d7471f95195b385cdd8073/_(1).png](chapter%208%200731a2d637d7471f95195b385cdd8073/_(1).png)
+![chapter%208%200731a2d637d7471f95195b385cdd8073/_(1).png](https://user-images.githubusercontent.com/35620531/92291640-8ec83c00-ef54-11ea-85af-1ce81ac8b925.png)
 
 비동기 workflow
 
@@ -30,7 +30,7 @@ JMS란?
 
 스프링은 JmsTemplate 기반의 클래스를 통해 JMS를 지원하고, JmsTemplate을 사용하면 프로듀서가 큐(또는 토픽)에 메세지를 전송하고 컨슈머는 그 메세지들을 받을 수 있다. 
 
-![chapter%208%200731a2d637d7471f95195b385cdd8073/System-containing-a-set-of-producers-and-consumers-that-are-communicating-via-a-message.png](chapter%208%200731a2d637d7471f95195b385cdd8073/System-containing-a-set-of-producers-and-consumers-that-are-communicating-via-a-message.png)
+![chapter%208%200731a2d637d7471f95195b385cdd8073/System-containing-a-set-of-producers-and-consumers-that-are-communicating-via-a-message.png](https://user-images.githubusercontent.com/35620531/92291635-8839c480-ef54-11ea-83d5-84710ffc0849.png)
 
 스프링은 메세지 기반의 POJO(plain old java object_도 지원하는데 여기서 pojo는 큐나 토픽에 도착하는 메세지에 반응하여 비동기 방식으로 메세지를 수신하는 간단한 자바 객체의 의미로 사용된다. 
 
@@ -444,7 +444,7 @@ AMQP가 구현한 RabbitMQ 는 JMS 보다 향상된 메세지 라우팅 전략�
 
 메세지가 RabbitMQ 브로커에 도착하면 주소로 지정된 거래소에 들어간다. 거래소는 하나 이상의 큐에 메세지를 전달할 책임이 있으며 처리 기반은 거래소의 타입, 거래소와 큐 간의 바인딩, 메세지의 라우팅 키 값이다. 
 
-![chapter%208%200731a2d637d7471f95195b385cdd8073/rabbitmq.jpg](chapter%208%200731a2d637d7471f95195b385cdd8073/rabbitmq.jpg)
+![chapter%208%200731a2d637d7471f95195b385cdd8073/rabbitmq.jpg](https://user-images.githubusercontent.com/35620531/92291632-87a12e00-ef54-11ea-9e5f-e9ec72d292fd.jpg)
 
 거래소 종류 
 
@@ -716,9 +716,9 @@ public class OrderListener {
 
 JMS와 RabbitMQ는 약간 구형의 기술 모델이다. 아파치 카프카는 가장 새로운 메세징 시스템이고, RabbiMQ(ActiveMQ, Artemis)와 유사한 메세지 브로커지만 특유의 아키텍처를 가지고 있다. 
 
-![chapter%208%200731a2d637d7471f95195b385cdd8073/cluster_architecture.jpg](chapter%208%200731a2d637d7471f95195b385cdd8073/cluster_architecture.jpg)
+![chapter%208%200731a2d637d7471f95195b385cdd8073/cluster_architecture.jpg](https://user-images.githubusercontent.com/35620531/92291646-938cf000-ef54-11ea-8472-521014556c5a.jpg)
 
-![chapter%208%200731a2d637d7471f95195b385cdd8073%201.png](chapter%208%200731a2d637d7471f95195b385cdd8073%201.png)
+![chapter%208%200731a2d637d7471f95195b385cdd8073%201.png](https://user-images.githubusercontent.com/35620531/92291641-8ff96900-ef54-11ea-8916-574058e11390.png)
 
 - 높은 확장성을 제공하는 클로스터로 실행되도록 설계되어있다.
 - 클러스터의 모든 카프카 인스턴스의 토픽을 파티션으로 분할하여 메세지를 관리한다.
