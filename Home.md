@@ -15,3 +15,4 @@ Welcome to the SPRING-IN-ACTION-5 wiki!
 * [[chap 6] REST 서비스 생성하기 @박효원](https://github.com/JAVA-JIKIMI/SPRING-IN-ACTION-5/wiki/chap-6)
 * [[chap 7] REST 서비스 사용하기 @김지훈](https://github.com/JAVA-JIKIMI/SPRING-IN-ACTION-5/wiki/chap-7)
 * [[chap 8] 비동기 메세지 전송하기 @이승민](https://github.com/JAVA-JIKIMI/SPRING-IN-ACTION-5/wiki/chap-8)
+* [[chap 9] 스프링 통합하기 @정인철](https://github.com/JAVA-JIKIMI/SPRING-IN-ACTION-5/wiki/chap-9)
