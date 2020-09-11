@@ -480,7 +480,34 @@ public IntegrationFlow someFlow(AtomicInteger integerSource) {
 
 스프링 통합은 우리 나름의 채널 어댑터를 생성할 수 있게 해준다. 아래 표에 있는 것을 포함해서 다양한 외부 시스템과의 통합을 위해 채널 어댑터가 포함된 24개 이상의 엔드포인트 모듈을 스프링 통합이 제공한다. 
 
-[외부 시스템과의 통합을 위한 24개 이상의 엔드포인트 모듈](https://www.notion.so/154070aa0bbc4bf182e3d51dcace200f)
+|Module|Dependency artifact ID|
+|--|--|
+| AMQP |	spring-integration-amqp |
+| Spring | application events	spring-integration-event |
+| RSS | and Atom	spring-integration-feed |
+| Filesystem |	spring-integration-file |
+| FTP |/FTPS	spring-integration-ftp |
+| GemFire |	spring-integration-gemfire |
+| HTTP |	spring-integration-http |
+| JDBC |	spring-integration-jdbc |
+| JPA |	spring-integration-jpa |
+| JMS |	spring-integration-jms |
+| Email |	spring-integration-mail |
+| MongoDB |	spring-integration-mongodb |
+| MQTT |	spring-integration-mqtt |
+| Redis |	spring-integration-redis |
+| RMI |	spring-integration-rmi |
+| SFTP |	spring-integration-sftp |
+| STOMP |	spring-integration-stomp |
+| Stream |	spring-integration-stream |
+| Syslog |	spring-integration-syslog |
+| TCP |/UDP	spring-integration-ip |
+| Twitter |	spring-integration-twitter |
+| Web | Services	spring-integration-ws |
+| WebFlux |	spring-integration-webflux |
+| WebSocket |	spring-integration-websocket |
+| XMPP |	spring-integration-xmpp |
+| ZooKeeper |	spring-integration-zookeeper |
 
 # 이메일 통합 플로우 생성하기
 
