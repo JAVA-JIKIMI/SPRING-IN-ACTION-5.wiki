@@ -152,7 +152,8 @@ public IntegrationFlow orderFlow() {
 
 필터는 통합 파이프라인의 중간에 위치할 수 있으며, 플로우의 전 단계로부터 다음 단계로의 메시지 전달을 허용 또는 불허한다. 
 
-![https://s3-us-west-2.amazonaws.com/secure.notion-static.com/9eafcdd3-b584-4482-9263-5a4d5a5c31be/Untitled.png](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/9eafcdd3-b584-4482-9263-5a4d5a5c31be/Untitled.png)
+![111](https://user-images.githubusercontent.com/2491418/92954726-e7d92800-f49e-11ea-8bbb-3d6b62838fec.png)
+
 
 ```java
 // option1. 어노테이션 기반 필터 설정
@@ -177,7 +178,7 @@ public IntegrationFlow evenNumberFlow(AtomicInteger integerSource) {
 
 변환기는 메시지 값의 변경이나 타입을 변환하는 일을 수행한다. 
 
-![https://s3-us-west-2.amazonaws.com/secure.notion-static.com/1a93d0b5-253e-404c-bd2f-ac1b9ba0322b/Untitled.png](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/1a93d0b5-253e-404c-bd2f-ac1b9ba0322b/Untitled.png)
+![222](https://user-images.githubusercontent.com/2491418/92954761-f6bfda80-f49e-11ea-9086-526440304d83.png)
 
 ```java
 // option1. 어노테이션 기반 변환기 설정
@@ -219,7 +220,7 @@ public IntegrationFlow transformerFlow(
 
 라우터는 전달 조건을 기반으로 통합 플로우 내부를 분기(서로 다른 채널로 메시지를 전달)한다. 
 
-![https://s3-us-west-2.amazonaws.com/secure.notion-static.com/8e94f2a2-f72b-414e-9b61-74ce4de36aff/Untitled.png](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/8e94f2a2-f72b-414e-9b61-74ce4de36aff/Untitled.png)
+![333](https://user-images.githubusercontent.com/2491418/92954777-017a6f80-f49f-11ea-94c3-ee9aa44519af.png)
 
 예를 들어, 정수값을 전달하는 numberChannel이라는 이름의 채널이 있다고 하자. 그리고 모든 짝수 메시지를 evenChannel이라는 이름의 채널로 전달하고, 홀수 메시지는 oddChannel이라는 이름의 채널로 전달한다고 가정해보자. 
 
@@ -273,7 +274,7 @@ public IntegrationFlow numberRoutingFlow(AtomicInteger source) {
 
 때로는 통합 플로우에서 하나의 메시지를 여러 개로 분할하여 독립적으로 처리하는 것이 유용할 수 있다. 
 
-![https://s3-us-west-2.amazonaws.com/secure.notion-static.com/b245a561-a0bd-4447-a25c-06f1be98dfa3/Untitled.png](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/b245a561-a0bd-4447-a25c-06f1be98dfa3/Untitled.png)
+![444](https://user-images.githubusercontent.com/2491418/92954795-0a6b4100-f49f-11ea-8197-229da9669f07.png)
 
 ### 분배기를 사용할 수 있는 중요한 두 가지 경우가 있다.
 
@@ -360,7 +361,8 @@ return IntegrationFlows...
 
 서비스 액티베이터는 입력 채널로부터 메시지를 수신하고 이 메시지를 MessageHandler 인터페이스를 구현한 클래스(빈)에 전달한다. 
 
-![https://s3-us-west-2.amazonaws.com/secure.notion-static.com/129c527f-8066-4874-84cd-669a505b964e/Untitled.png](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/129c527f-8066-4874-84cd-669a505b964e/Untitled.png)
+![555](https://user-images.githubusercontent.com/2491418/92954834-17883000-f49f-11ea-9c4c-3f78da701f38.png)
+
 
 ```java
 @Bean
@@ -418,7 +420,7 @@ public IntegrationFlow orderFlow(OrderRepository orderRepo) {
 
 게이트웨이는 애플리케이션이 통합 플로우로 데이터를 제출(submit)하고 선택적으로 플로우의 처리 결과인 응답을 받을 수 있는 수단이다. 
 
-![https://s3-us-west-2.amazonaws.com/secure.notion-static.com/ee95ca04-e21c-44fc-8594-39f4ba7ed8ea/Untitled.png](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/ee95ca04-e21c-44fc-8594-39f4ba7ed8ea/Untitled.png)
+![666](https://user-images.githubusercontent.com/2491418/92954855-20790180-f49f-11ea-95b7-59ce2852c1ba.png)
 
 이전의 본 FileWriterGateway는 단방향 게이트웨이며, 파일에 쓰기 위해 문자열을 인자로 받고 void를 반환하는 메서드를 갖고 있다. 양방향 게이트웨이의 작성도 어렵지 않으며, 이때는 게이트웨이 인터페이스를 작성할 때 통합 플로우로 전송할 값을 메서드에서 반환해야 한다. 
 
@@ -448,7 +450,7 @@ public IntegrationFlow uppercaseFlow() {
 
 채널 어댑터는 통합 플로우의 입구와 출구를 나타낸다. 데이터는 인바운드(inbound) 채널 어댑터를 통해 통합 플로우로 들어오고, 아웃바운드(outbound) 채널 어댑터를 통해 통합 플로우에서 나간다. 
 
-![https://s3-us-west-2.amazonaws.com/secure.notion-static.com/424c3280-c653-4887-bacf-dda3fca0ec38/Untitled.png](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/424c3280-c653-4887-bacf-dda3fca0ec38/Untitled.png)
+![777](https://user-images.githubusercontent.com/2491418/92954868-2838a600-f49f-11ea-9a0a-4c20e516b43b.png)
 
 인바운드 채널 어댑터는 플로우에 지정된 데이터 소스에 따라 여러 가지 형태를 갖는다. 예를 들어, 증가되는 숫자를 AtomicInteger로부터 플로우로 넣는 인바운드 채널 어댑터를 선언할 수 있다. 
 
@@ -517,7 +519,7 @@ tacocloud:
 
 ### 이메일로 타코 주문을 받기 위한 통합 플로우
 
-![https://s3-us-west-2.amazonaws.com/secure.notion-static.com/c43c1474-a337-4085-967f-976f990b4907/Untitled.png](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/c43c1474-a337-4085-967f-976f990b4907/Untitled.png)
+![888](https://user-images.githubusercontent.com/2491418/92954886-31297780-f49f-11ea-81bc-15e1ba41a299.png)
 
 지금부터는 타코 주문 이메일 플로우의 자바 DSL 구성 해보자
 
