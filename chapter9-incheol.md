@@ -508,11 +508,11 @@ EmailProperties 클래스에 필요한 데이터는 application.yml 파일에 �
 ```java
 tacocloud:
   email:
-		host: imap.tacocloud.com 
-		mailbox: INBOX
-		username: taco-in-flow 
-		password: 1L0v3T4c0s 
-		poll-rate: 10000
+    host: imap.tacocloud.com 
+    mailbox: INBOX
+    username: taco-in-flow 
+    password: 1L0v3T4c0s 
+    poll-rate: 10000
 ```
 
 ### 이메일로 타코 주문을 받기 위한 통합 플로우
@@ -603,7 +603,7 @@ application.yml에는 다음과 같은 구성한다.
 ```java
 tacocloud:
   api:
-		url: http://api.tacocloud.com
+    url: http://api.tacocloud.com
 ```
 
 # 타코 클라우드 애플리케이션 빌드 및 실행하기
