@@ -70,7 +70,7 @@ public class FileWriterIntegrationConfig {
 ```
 
 - 자바 구성에서는 두 개의 빈을 정의한다.
-    - 변환기(GenericTransformer) :
+    - 변환기(GenericTransformer) : 전달 받은 문자를 대문자로 변환한다. 
     - 파일-쓰기 메시지 핸들러(FileWritingMessageHandler)
         - fileWriterChannel로부터 메시지를 받아서 FileWritingMessageHandler의 인스턴스로 정의된 서비스에 넘겨준다.
         - handler.setExpectReply(false)는 서비스에서 응답 채널(플로우의 업스트림 컴포넌트로 값이 반환될 수 있는 채널)을 사용하지 않음을 나타낸다. 해당 메서드를 호출하지 않았다면 통합 플로우가 정상적으로 작동하더라도 응답 채널이 구성되지 않았다는 로그 메시지들이 나타난다.
