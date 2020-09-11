@@ -8,13 +8,13 @@
 
 ```xml
 <dependency>
-		<groupId>org.springframework.boot</groupId> 
-		<artifactId>spring-boot-starter-integration</artifactId>
+	<groupId>org.springframework.boot</groupId> 
+	<artifactId>spring-boot-starter-integration</artifactId>
 </dependency>
 
 <dependency> 
-		<groupId>org.springframework.integration</groupId> 
-		<artifactId>spring-integration-file</artifactId>
+	<groupId>org.springframework.integration</groupId> 
+	<artifactId>spring-integration-file</artifactId>
 </dependency>
 ```
 
@@ -52,7 +52,7 @@ public class FileWriterIntegrationConfig {
   @Transformer(inputChannel="textInChannel", // Declares a transformer
       outputChannel="fileWriterChannel")
   public GenericTransformer<String, String> upperCaseTransformer() {
-    return text -> text.toUpperCase(); }
+  	return text -> text.toUpperCase(); }
 
   @Bean
   @ServiceActivator(inputChannel="fileWriterChannel")
@@ -129,13 +129,13 @@ public class FileWriterIntegrationConfig {
 // option1. PublishSubscribeChannel
 @Bean
 public MessageChannel orderChannel() {
-  return new PublishSubscribeChannel();
+	return new PublishSubscribeChannel();
 }
 
 // option2. QueueChannel
 @Bean
 public MessageChannel orderChannel() {
-  return new QueueChannel();
+	return new QueueChannel();
 }
 
 @Bean
