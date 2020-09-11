@@ -650,3 +650,7 @@ tacocloud:
 - 메시지 게이트웨이와 채널 어댑처는 통합 플로우의 입구나 출구의 역할을 한다.
 - 메시지는 플로우 내부에서 변환, 분할, 집적, 전달될 수 있으며, 서비스 액티베이터에의해 처리될 수 있다.
 - 메시지 채널은 통합 플로우의 컴포넌트들을 연결한다.
+
+# 참고
+
+- [https://www.slideshare.net/WangeunLee/spring-integration-47185594](https://www.slideshare.net/WangeunLee/spring-integration-47185594)
