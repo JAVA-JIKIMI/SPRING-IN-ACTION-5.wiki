@@ -640,7 +640,7 @@ tacocloud:
 - simple-flow 프로젝트를 빌드한다.
 - ./mvnw clean package
 - simple-flow 프로젝트가 빌드되어 simple-flow\target 아래에 simple-flow-0.0.9-SNAPSHOT.jar 파일로 생성된다.
-- java -Dspring.profiles.active=javaconfig -jar target/simple-flow-0.0.9-SNAPSHOP.jar
+- java -Dspring.profiles.active=javaconfig -jar target/simple-flow-0.0.9-SNAPSHOT.jar
 - /tmp/sia5/files/simple.txt 파일 확인
 
 # 요약
