@@ -482,3 +482,135 @@ public void skipAFewSeconds() {
 ### 리액티브 데이터 매핑하기
 
 Flux나 Mono에 가장 많이 사용하는 오퍼레이션 중 하나는 발행된 항목을 다른 형태나 타입으로 매핑(변환)하는 것이다. 다른 형태나 타입으로 매핑하기 위해 map()과 flatMap() 오퍼레이션을 사용한다.
+
+![image](https://user-images.githubusercontent.com/58540929/94162377-99c21c80-fec1-11ea-9ee1-28ec4732a760.png)
+
+```java
+@Test
+  public void map() {
+    Flux<Player> playerFlux = Flux
+      .just("Michael Jordan", "Scottie Pippen", "Steve Kerr")
+      .map(n -> {
+        String[] split = n.split("\\s");
+        return new Player(split[0], split[1]);
+      });
+    
+    StepVerifier.create(playerFlux)
+        .expectNext(new Player("Michael", "Jordan"))
+        .expectNext(new Player("Scottie", "Pippen"))
+        .expectNext(new Player("Steve", "Kerr"))
+        .verifyComplete();
+  }
+```
+
+`map()`을 활용하면 매핑 수행 방식이 동기적으로 수행된다. 따라서, 비동기적으로 사용하려면 `flatMap()`을 사용해야 한다.
+
+![image](https://user-images.githubusercontent.com/58540929/94162510-c118e980-fec1-11ea-8413-d4da59860638.png)
+
+단순히 flatMap()을 사용하면 동기적으로 실행된다. subscribeOn()을 사용하여 구독이 동시적으로 처리되어야 한다는 것을 지정했다. (동시성 모델을 subscribeOn()의 인자로 지정하였다)
+
+Schedule의 동시성 모델
+
+- immeidate() - 현재 스레드에서 구독 실행
+- single() - 단일의 재사용 가능한 스레드에서 구독 실행. 모든 호출자에 대해 동일한 스레드를 재사용함
+- newSingle() - 매 호출마다 전용 스레드에서 구독 실행
+- elastic() - 무한하고 신축성 있는 풀에서 가져온 작업 스레드에서 구독을 실행. 필요 시 새로운 작업 스레드가 생성되며, 유휴 스레드는 제거된다.
+- parallel() - 고정된 크기의 풀에서 가져온 작업 스레드에서 구독을 실행하며, CPU 코어의 개수가 크기가 된다.
+
+### 리액티브 스트림의 데이터 버퍼링하기
+
+Flux를 통해 전달되는 데이터를 처리하는 동안 데이터 스트림을 작은 덩어리로 분할하면 도움이 될 수 있다. 이때 `buffer()` 오퍼레이션을 사용할 수 있다.
+
+![image](https://user-images.githubusercontent.com/58540929/94163408-c6c2ff00-fec2-11ea-90fb-8b77973f04ef.png)
+
+```java
+@Test
+  public void buffer() {
+    Flux<String> fruitFlux = Flux.just(
+        "apple", "orange", "banana", "kiwi", "strawberry");
+    
+    Flux<List<String>> bufferedFlux = fruitFlux.buffer(3);
+    
+    StepVerifier
+        .create(bufferedFlux)
+        .expectNext(Arrays.asList("apple", "orange", "banana"))
+        .expectNext(Arrays.asList("kiwi", "strawberry"))
+        .verifyComplete();
+  }
+```
+
+위 코드는 Flux로부터 리액티브가 아닌 List 컬렉션으로 버퍼링되는 값은 비생산적인 것처럼 보인다. 그러나 buffer()를 flatMap()과 같이 사용하면 각 List 컬렉션을 병행 처리 할 수 있다.
+
+```java
+@Test
+  public void bufferAndFlatMap() throws Exception {
+    Flux.just(
+        "apple", "orange", "banana", "kiwi", "strawberry")
+        .buffer(3)
+        .flatMap(x -> 
+          Flux.fromIterable(x)
+            .map(y -> y.toUpperCase())
+            .subscribeOn(Schedulers.parallel())   
+            .log()
+        ).subscribe();
+  }
+```
+
+만약 어떤 이유로든 Flux가 방출하는 모든 항목을 List로 모을 필요가 있다면 인자를 전달하지 않고 buffer()를 호출하면 된다.
+
+```java
+Flux<List<String>> bufferedFlux = fruitFlux.buffer();
+```
+
+## 10.3.4 리액티브 타입에 로직 오퍼레이션 수행하기
+
+Mono나 Flux가 발행한 항목이 어떤 조건과 일치하는지만 알아야 할 경우가 있다. 이때는 `all()` 이나 `any()` 오퍼레이션이 그런 로직을 수행한다.
+
+![image](https://user-images.githubusercontent.com/58540929/94164291-d3942280-fec3-11ea-9078-dfbc447cd950.png)
+
+```java
+@Test
+public void all() {
+  Flux<String> animalFlux = Flux.just(
+      "aardvark", "elephant", "koala", "eagle", "kangaroo");
+  
+  Mono<Boolean> hasAMono = animalFlux.all(a -> a.contains("a"));
+  StepVerifier.create(hasAMono)
+    .expectNext(true)
+    .verifyComplete();
+  
+  Mono<Boolean> hasKMono = animalFlux.all(a -> a.contains("k"));
+  StepVerifier.create(hasKMono)
+    .expectNext(false)
+    .verifyComplete();
+}
+```
+
+![image](https://user-images.githubusercontent.com/58540929/94164299-d68f1300-fec3-11ea-9612-b9f3b27a9e22.png)
+
+```java
+@Test
+public void any() {
+  Flux<String> animalFlux = Flux.just(
+      "aardvark", "elephant", "koala", "eagle", "kangaroo");
+  
+  Mono<Boolean> hasAMono = animalFlux.any(a -> a.contains("a"));
+  
+  StepVerifier.create(hasAMono)
+    .expectNext(true)
+    .verifyComplete();
+  
+  Mono<Boolean> hasZMono = animalFlux.any(a -> a.contains("z"));
+  StepVerifier.create(hasZMono)
+    .expectNext(false)
+    .verifyComplete();
+}
+```
+
+## 요약
+- 리액티브 프로그래밍에서는 데이터가 흘러가는 파이프라인을 생성한다.
+- 리액티브 스트림은 Publisher, Subscriber, Subscription, Transformer의 네 가지 타입을 정의한다.
+- 프로젝트 리액터는 리액티브 스트림을 구현하며, 수많은 오퍼레이션을 제공하는 Flux와 Mono의 두 가지 타입으로 스트림을 정의한다.
+- 스프링 5는 리액터를 사용해서 리액티브 컨트롤러, 리퍼지터리, REST 클라이언트를 생성하고 다른 리액티브 프레임워크를 지원한다.
+
+
