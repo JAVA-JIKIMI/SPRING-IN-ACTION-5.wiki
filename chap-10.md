@@ -1,1 +1,1 @@
-* [[chap 10] 리액터 개요 @노시준](https://github.com/JAVA-JIKIMI/SPRING-IN-ACTION-5/wiki/chapter9-sijun)
+* [[chap 10] 리액터 개요 @노시준](https://github.com/JAVA-JIKIMI/SPRING-IN-ACTION-5/wiki/chapter10-sijun)
