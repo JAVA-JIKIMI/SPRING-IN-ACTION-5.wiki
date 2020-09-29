@@ -17,4 +17,4 @@ Welcome to the SPRING-IN-ACTION-5 wiki!
 * [[chap 8] 비동기 메세지 전송하기 @이승민](https://github.com/JAVA-JIKIMI/SPRING-IN-ACTION-5/wiki/chap-8)
 * [[chap 9] 스프링 통합하기 @정인철](https://github.com/JAVA-JIKIMI/SPRING-IN-ACTION-5/wiki/chap-9)
 * [[chap 10] 리액터 개요 @노시준](https://github.com/JAVA-JIKIMI/SPRING-IN-ACTION-5/wiki/chap-10)
-* [[chap 11] 리액터 개요 @이경희](https://github.com/JAVA-JIKIMI/SPRING-IN-ACTION-5/wiki/chap-11)
+* [[chap 11] 리액티브 API 개발하기 @이경희](https://github.com/JAVA-JIKIMI/SPRING-IN-ACTION-5/wiki/chap-11)
