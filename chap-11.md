@@ -414,7 +414,7 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
 
 @Configuration
 @EnableWebFluxSecurity
-public class SecurityConfig extends WebSecurityConfigurerAdapter {
+public class SecurityConfig {
 
     @Bean
     public SecurityWebFilterChain  securityWebFilterChain(ServerHttpSecurity http) {
