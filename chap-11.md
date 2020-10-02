@@ -369,10 +369,23 @@ ingredient.subscribe(i -> {...})
 * WebClient로 데이터를 전송하는 것은 데이터 수신과 크게 다르지 않다.
 * get() 대신 post() 메소드를 사용하고 body()를 호출하여 Mono를 사용해서 해당 요청 몸체에 넣는 다는 것만 지정하면 된다. 
 ```java
-Mono<Ingredient> ingredientMono  = ...;
+Mono<Ingredient> ingredientMono = ...;
 body(ingredientMono, Ingredient.class)
 ```
 
+### 11.5 리액티브 웹 API 보안
+* 스프링 시큐리티의 웹 보안 모델은 서블릿 필터를 중심으로 만들어졌다.  
+* 만일 요청자가 올바른 권한을 갖고 있는지 확인하기 위해 서블릿 기반 웹 프레임워크의 요청 바운드를(클라이언트의 요청을 서블릿이 받기 전에) 가로채야 한다면 서블릿 필터가 확실한 선택이나 스프링 WebFlux에서는 불가능
+* 스프링 WebFlux로 웹 애플리케이션을 작성할 때는서블릿이 개입된다는 보장이 없다. 
+* 실제로 리액티브 웹 애플리케이션은 Netty나 일부 다른 non-서블릿 서버에 구축될 가능성이 많다. 
+
+#### 그렇다면 서블릿 필터 기반의 스프링 시큐리티는 스프링 WebFlux 애플리케이션 보안에 사용될 수 없는 것일까?
+* 스프링 5.0.0 버전부터 스프링 시큐리티는 서블릿 기반의 스프링 MVC와 리액티브 스프링 WebFlux 애플리케이션 모두의 보안에 사용될 수 있다. 
+* WebFilter가 이 일을 해준다.   
+* WebFilter는 서블릿 API에 의존하지 않는 스프링 특유의 서블릿 필터 같은 것. 
+```java
+
+```
 
 [참고]
 * https://projectreactor.io/docs/core/release/api/reactor/core/publisher/Mono.html
