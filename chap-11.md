@@ -134,15 +134,20 @@ public class RouterFunctionConfig {
 
 // https://stackoverflow.com/questions/47179937/how-to-get-string-from-monostring-in-reactive-java
 ```
-*** Trouble shooting  
 
-** Inferred type 'S' for type parameter 'S' is not within its bound; mono** 
+### Trouble shooting  
+
+* Inferred type 'S' for type parameter 'S' is not within its bound; mono
 
 [https://stackoverflow.com/questions/47918441/why-spring-reactivemongorepository-doest-have-save-method-for-mono]
 [https://jira.spring.io/browse/DATACMNS-1385]
 
-*** 11.3 리액티브 컨트롤러 테스트하기
+### 11.3 리액티브 컨트롤러 테스트하기
 * 스프링 WebFlux를 사용하는 리액티브 컨트롤러의 테스트를 쉽게 작성하게 해주는 새로운 유틸리티
+
+#### 11.3.1 GET 요청 테스트하기
+* recentTacos() 메서드에 관해 /design/recent 경로의 HTTP GET 요청이 생기면 12개까지의 타코를 포함하는 JSON 페이로드가 응답에 포함되어야 한다. 
+* WebTestClient를 사용해서 DesignTacoControllerTest 테스트 하기  
 
 
 [참고]
