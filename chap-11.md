@@ -261,6 +261,118 @@ public class DesignTacoControllerTest {
 }
 ```
 
+#### 11.3.3 실행 중인 서버로  테스트하기 
+* 지금까지 사용했던 테스트는 모의 스프링 WebFlux 프레임워크를 사용했으므로  실제 서버가 필요 없었다. 
+* Netty나 톰캣과 같은 서버 환경에서 리퍼지토리나  다른 의존성 모듈을 사용해서  WebFlux 컨트롤러를 테스트할 필요가 있을 수 있다. 
+* 통합 테스트를 작성할 수 있다. 
+* WebTestClient의 통합 테스트를 작성하기 위해 @RunWith(SpringRunner.class), @SpringBootTest 애노테이션 작성
+* 무작위로 선택된 포트로 실행 서버가 리스닝하도록 스프링에 요청 
+* @Autowired를 지정하여 WebTestClient를 테스트 클래스로 자동  연결  
+* 테스트 메소드에서 WebTestClient 인스턴스를 더 이상 생성할 필요가 없음. 요청할 때 완전한 URL을 지정할 필요도 없다. 
+* 태스트 서버가 어떤 포트에서 실행 중인지 알 수 있게 WebTestClient가 설정되기 때문.
+* 자동 연결되는 인스턴스를 사용하기 때문에 WebTestClient 인스턴스를 생성할 필요가 없다. 
+* 스프링이 DesignTacoController의 인스턴스를 생성하고 실제 TacoRespository를 주입하기 때문에 더 이상 모의 TacoRespository도 필요 없다. 
+* JSONPath 표현식을 통해서 데이터베이스로부터 가져온 값을 검사.
+
+
+```java
+package tacos.web;
+
+
+import java.io.IOException;
+
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.web.reactive.AutoConfigureWebTestClient;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.context.SpringBootTest.WebEnvironment;
+import org.springframework.http.MediaType;
+import org.springframework.test.context.junit4.SpringRunner;
+import org.springframework.test.web.reactive.server.WebTestClient;
+
+@RunWith(SpringRunner.class)
+@SpringBootTest(webEnvironment=WebEnvironment.RANDOM_PORT)
+@AutoConfigureWebTestClient  // Could not autowire. No beans of 'WebTestClient' type found
+public class DesignTacoControllerWebTest {
+
+    @Autowired
+    private WebTestClient testClient;
+
+    @Test
+    public void shouldReturnRecentTacos() throws IOException {
+        testClient.get().uri("/design/recent")
+                .accept(MediaType.APPLICATION_JSON).exchange()
+                .expectStatus().isOk()
+                .expectBody()
+                .jsonPath("$[?(@.id == 'TACO1')].name")
+                .isEqualTo("Carnivore")
+                .jsonPath("$[?(@.id == 'TACO2')].name")
+                .isEqualTo("Bovine Bounty")
+                .jsonPath("$[?(@.id == 'TACO3')].name")
+                .isEqualTo("Veg-Out");
+    }
+
+}
+
+
+```
+
+### 11.4  REST API를 리액티브하게 사용하기 
+* 스프링 리액티브 웹의 클라이언트 측면에 관심을 돌려서 Mono나 Flux같은 리액티브 타입을 사용하는 REST 클라이언트를 WebClient가 어떻게 제공하는지 알아본다. 
+* 7장에서는 RestTemplate를 사용해서 타코 클라우드 API의 클라이언트 요청을 하였다. 
+* 스프링 3.0에서 소개되었던 RestTemplate은 이제 구세대가 되었다. 그 당시에는 많은 애플리케이션이 무수한 요청에 RestTemplate을 사용했다.  
+> 그러나 RestTemplate이 제공하는 모든 메서드는 리액티브가 아닌 도메인 타입이나 컬렉션을 처리한다. 
+> 따라서 리액티브 방식으로 응답 데이터를 사용하고자 한다면 이것을 Flux나 Mono 타입으로 래핑해야 한다. 
+
+#### 따라서 RestTemplate을 리액티브 타입으로 사용하는 방법으로 스프링 5가 RestTemplate의 리액티브 대안으로 WebClient를 제공함.
+* WebClient는 외부 API로 요청을 할 때 리액티브 타입의 전송과 수신 모두를 한다.
+* RestTemplate는 다수의 메서드로 서로 다른 종류의 요청을 처리하는 대신 WebClient는 요청을 나타내고 전송하게 해주는 빌더 방식의 인터페이스 사용  
+
+#### WebClient를 사용하는 일반적인 패턴
+* WebClient의 인스턴스를 생성한다 (또는 WebClient 빈을 주입한다.) 
+```java
+@Bean
+public WebClient webClient() {
+   return WebClient.create("http://localhost:8080");
+}
+```
+
+* 요청을 전송할 HTTP 메소드를 지정한다.
+* 요청에 필요한 URI와 헤더를 지정한다. 
+* 요청을 제출한다. 
+* 응답을 소비(사용)한다. 
+
+#### 11.4.1 리소스 얻기(GET) 
+* 타코 클라우드 API로부터 식자재를 나타내는 특정 Ingredient 객체를 이것의 ID를 사용해서 가져와야 한다고 해보자. 
+* RestTemplate의 경우는 getForObject() 메서드를 사용할 수 있다. 
+* 그러나 WebClient를 사용할 때는 요청을 생성하고 응답을 받은 다음에 Ingredient 객체를 발행하는 Mono를 추출한다. 
+* create() 메서드로 새로운 WebClient 인스턴스를 생성
+* get()과 url를 사용해서 GET 요청을 정의 
+* retrieve() 메서드는 해당 요청을 실행 
+* 마지막으로 bodyToMono() 호출에서는 응답 몸체의 페이로드를 Mono<Ingredient>로 추출한다. 
+* 따라서 이 코드는 다음에는 계속해서 Mono의 다른 오퍼레이션들을 연쇄 호출할 수 있다.
+* bodyToMono()로부터 반환되는 Mono에 추가로 오퍼레이션을 적용하려면 해당 요청이 전송되기 전에 구독을 해야 한다.
+* 다수의 항목을 가져오는 것은 단일 항목을 요청하는 것과 동일하다. bodyToFlux()를 사용해서 Flux로 추출할 것.
+
+```java
+Mono<Ingredient> ingredient = WebClient.create()
+.get()
+.uri("http://localhost:8080/ingredients/{id}", ingredientId)
+.retrieve()
+.bodyToMono(Ingredient.class);
+
+ingredient.subscribe(i -> {...})
+```
+
+#### 11.4.2 리소스 전송하기  
+* WebClient로 데이터를 전송하는 것은 데이터 수신과 크게 다르지 않다.
+* get() 대신 post() 메소드를 사용하고 body()를 호출하여 Mono를 사용해서 해당 요청 몸체에 넣는 다는 것만 지정하면 된다. 
+```java
+Mono<Ingredient> ingredientMono  = ...;
+body(ingredientMono, Ingredient.class)
+```
+
 
 [참고]
 * https://projectreactor.io/docs/core/release/api/reactor/core/publisher/Mono.html
