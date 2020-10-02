@@ -434,8 +434,23 @@ public class SecurityConfig {
 * 따라서 Mono 타입에 사용 가능한 오퍼레이션들(예를 들어 map())을 연쇄적으로 호출할 수 있다. 
 * map() 오퍼레이션의  인자로 람다를 전달하여 호출하며 이 람다에서는 UserRepository.findByUsername()에서 반환된 Mono가 발행하는 User 객체의 toUserDetails() 메서드를  호출한다. 
 * 이 메서드는 User객체를 UserDetails 객체로 변환한다 
-> 따라서 map() 오퍼레이션에서 반환하는 타입은 Mono<UserDetails> 가 된다. 이것이 Reactive UserDetailsService.findByUsername()에서 요구하는 반환 타입이다.   
+> 따라서 map() 오퍼레이션에서 반환하는 타입은 Mono<UserDetails> 가 된다. 이것이 ReactiveUserDetailsService.findByUsername()에서 요구하는 반환 타입이다.   
  
+
+```java
+@Service
+public ReactiveUserDetailsService UserDetailsService(UserRepository userRepo) {
+   return new ReactiveUserDetailsService() {
+       @Override
+       public Mono<UserDetails> findByUsername(String username)  {
+            return userRepo.findByUsername(username)
+                   .map(user -> {
+                       return user.toUserDetails();
+                   });
+       }
+   };
+}
+```
 
 [참고]
 * https://projectreactor.io/docs/core/release/api/reactor/core/publisher/Mono.html
