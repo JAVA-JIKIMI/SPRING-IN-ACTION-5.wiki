@@ -1,4 +1,7 @@
 ### 11. 리액티브 API 개발하기
+#### 스프링 WebFlux는 스프링 MVC의 대안이며 스프링  MVC와 동일한 개발 모델을 사용해어 리액티브 웹 애플리케이션을 작성할  수 있는 선택의 기회를 제공 
+#### 스프링 5의 새로운 함수형 프로그래밍 방식을사용해서 리액티브 API를 생성 
+
 #### 이 장에서 배우는 내용
 * 스프링 WebFlux 사용하기
 * 리액티브 컨트롤러와 클라이언트 작성하고 테스트하기
@@ -31,12 +34,107 @@
 * 대신에 블로킹이 없는 어떤 웹 컨테이너에서도 실행될 수 있으며 이에는 Netty, Undertow, 톰캣, Jetty 또는 다른 서블릿 3.1 이상의 컨테이너가 포함된다. 
 * 함수형 프로그래밍 패러다임으로 컨트롤러를 정의하는 대안 프로그래밍 모델을 나타낸다. 
 
+#### 11.1.2 리액티브 컨트롤러 작성하기
+* 6장에서 타코 클라우드의 REST API 컨트롤러 생성을 리액티브를 변경
+* 요청 처리 메서드를 가지고 있는 컨트롤러 - 도메인 타입(Taco, Order) 또는 도메인 타입의 컬렉션으로 입력과 출력을 처리  
+* Iterable은 리액티브 타입이 아니며 Iterable에는 어떤 리액티브 오퍼레이션도 적용할 수 없음 
+* 프레임워크가  Iterable 타입을 리액티브 타입으로 사용하여 여러 스레드에 걸쳐 작업을 분할하게 할 수도 없다. 
+* recentTacos()가 Flux<Taco> 타입을 반환하게 하는 것이다. 
 
+#### RxJava 타입 사용하기
+* 스프링 WebFlux를 사용할 때 Flux나 Mono와 같은 리액티브 타입이 자연스러운 선택이지만 Observable이나 Single과 같은 RxJava 타입을 사용할 수 있다.
+* WebFlux는 또한 Observable이나 리액터 Flux 타입의 대안으로 Flowable 타입을 반환할 수 있다.
 
-### 11.2 스프링 함수형 웹 프로그래밍 모델   
+#### 리액티브하게 입력 처리하기
+* 지금까지는 컨트롤러 메서드가 반환하는 리액티브 타입
+* 스프링 WebFlux를 사용할 때 요청을 처리하는 핸들러 메서드의 입력으로도 Mono나 Flux를 받을 수 있다.
+* 리퍼지터리의 save() 메서드의 블로킹되는 호출이 끝나고 복귀되어야 postTaco()가 끝나고 복귀할 수 있다는 것을 의미한다. 요청은 두 번 블로킹된다. 
+> postTaco()로 진입할 때와 postTaco()의 내부에서다. 
+```java
+@PostMapping(consumes = "application/json")
+@ResponseStatus(HttpStatus.CREATED)
+public Taco postTaco(@RequestBody Taco taco) {
+    return tacoRepo.save(taco);
+}
+```
 
+* 그러나 postTaco()에 조금만 리액티브 코드를 적용하면 완전하게 블로킹되지 않는 요청 처리 메서드로 만들 수 있다. 
+* saveAll() 메서드는 Mono나 Flux를 포함해서 리액티브 스트림의 publisher 인터페이스를 구현한 어떤 타입도 인자로 받을 수 있다. 
+* saveAll() 메서드는 Flux<Taco>를 반환한다.그러나 postTaco()의 인자로 전달된 Mono를 saveAll()에서  인자로 받았으므로 saveAll이 반환하는 Flux가 하나의 Taco객체만 포함되어야 한다.
+* next()를 호출하여 Mono<Taco>로 받을 수 있으며 이것을 postTaco가 반환한다.
+> (Flux는  0,1 또는 다수의(무한일 수 있는) 데이터를 갖는 파이프라인을 나타낸다. 반면에 Mono는 하나의 데이터 항목만 갖는  데이터셋에 최적화된 리액티브 타입)  
 
+```java
+@PostMapping(consumes = "application/json")
+@ResponseStatus(HttpStatus.CREATED)
+public Mono<Taco> postTaco(@RequestBody Mono<Taco> tacoMono) {
+    return tacoRepo.saveAll(tacoMono).next();
+}
+```
+ 
+### 11.2 함수형 요청 핸들러 정의하기
+* 스프링 MVC 애노테이션 기반 프로그래밍 모델의 몇가지 단점
+* 애노테이션 기반 프로그래밍이건 애노테이션이 무엇을 하는지와 어떻게 하는지를 정의하는 데 괴리가 있음
+* 프로그래밍 모델을 커스터마이징 하거나 확장할 때 복잡해진다. 변경을 하려면 애노테이션 외부에 있는 코드로 작업  
+* 디버깅 하기 어렵다. 애노테이션에 breakpoint를 설정할 수 없기 때문.
+
+#### 스프링 5에는 리액티브 API를 정의하기 위한 새로운 함수형 프로그래밍 모델 소개
+* 새로운 프로그래밍 모델은 프레임워크보다는 라이브러리 형태로 사용되므로 애노테이션을 사용하지 않고 요청을 핸들러 코드에 연관시킨다. 
+* 스프링의 함수형 프로그래밍 모델을 사용한 API의 작성에는 다음 네가지 기본 타입이 수반된다.
+* RequestPredicate: 처리될 요청의 종류를 선언한다. 
+* RouterFunction: 일치하는 요청이 어떻게 핸들러에게 전달되어야 하는지를 선언한다. 
+* ServerRequest: HTTP 요청을 나타내며 헤더와 몸체 정보를 사용할 수 있다.
+* ServerResponse: HTTP 응답을 나타내며 헤더와 몸체 정보를 포함한다.  
+> helper class를 static import: 함수형 타입을 생성하는데 사용 
+
+```java
+
+package tacos.web;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.web.reactive.function.server.RouterFunction;
+import org.springframework.web.reactive.function.server.ServerRequest;
+import org.springframework.web.reactive.function.server.ServerResponse;
+import reactor.core.publisher.Mono;
+import tacos.model.Taco;
+import tacos.repository.TacoRepository;
+
+import java.net.URI;
+
+import static org.springframework.web.reactive.function.server.RequestPredicates.GET;
+import static org.springframework.web.reactive.function.server.RequestPredicates.POST;
+import static org.springframework.web.reactive.function.server.ServerResponse.ok;
+import static reactor.core.publisher.Mono.just;
+import static org.springframework.web.reactive.function.server.RouterFunctions.route;
+
+@Configuration
+public class RouterFunctionConfig {
+
+    @Autowired
+    private TacoRepository  tacoRepo;
+
+    @Bean
+    public RouterFunction<?> routerFunction() {
+        return route(GET("/design/taco"), this::recents)
+                .andRoute(POST("/design"), this::postTaco);
+    }
+
+    public Mono<ServerResponse> recents(ServerRequest  request) {
+        return ServerResponse.ok().body(tacoRepo.findAll().take(12), Taco.class);
+    }
+
+    public Mono<ServerResponse> postTaco(ServerRequest request) {
+        Mono<Taco> taco  = request.bodyToMono(Taco.class);
+        Mono<Taco> savedTaco =  taco.flatMap(tacoRepo::save);
+        return ServerResponse.created(URI.create("http://localhost:8080/design/taco" + savedTaco.map(Taco::getId))).body(savedTaco, Taco.class);
+    }
+}
+
+// https://stackoverflow.com/questions/47179937/how-to-get-string-from-monostring-in-reactive-java
+```
 
 [참고]
-
+* https://projectreactor.io/docs/core/release/api/reactor/core/publisher/Mono.html
 * https://woowabros.github.io/experience/2019/03/18/tech-toby-reactive.html
