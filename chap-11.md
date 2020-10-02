@@ -4,6 +4,8 @@
 
 https://devahea.github.io/2019/04/21/Spring-WebFlux는-어떻게-적은-리소스로-많은-트래픽을-감당할까/
 
+https://projectreactor.io/docs/core/release/api/reactor/core/publisher/Mono.html
+
 #### 이 장에서 배우는 내용
 * 스프링 WebFlux 사용하기
 * 리액티브 컨트롤러와 클라이언트 작성하고 테스트하기
