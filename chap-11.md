@@ -409,6 +409,24 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
                 .csrf();
     }
 ```
+#### 스프링 WebFlux 애플리케이션의 스프링 시큐리티 구성하기 
+```java
+
+@Configuration
+@EnableWebFluxSecurity
+public class SecurityConfig extends WebSecurityConfigurerAdapter {
+
+    @Bean
+    public SecurityWebFilterChain  securityWebFilterChain(ServerHttpSecurity http) {
+        return http
+                .authorizeExchange()
+                .pathMatchers("/design", "orders").hasAuthority("USER")
+                .anyExchange().permitAll()
+                .and()
+                .build();
+    }
+```
+
 
 [참고]
 * https://projectreactor.io/docs/core/release/api/reactor/core/publisher/Mono.html
