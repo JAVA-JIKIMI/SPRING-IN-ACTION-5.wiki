@@ -153,6 +153,16 @@ public class RouterFunctionConfig {
 * Flux가 발행하는 Taco 객체는 testTaco()라는 이름의 유틸리티 메서드에서 생성되며 이 메서드에서는 인자로 받은 숫자로 ID와 이름을 갖는 Taco 객체를 생성한다. 
 * shouldReturnRecentTacos() 메서드에서는 모의 TacoRepository를 DesigTacoController의 생성자에 주입하여 이 클래스의 인스턴스를 생성한다.
 * 그리고 이 인스턴스는 WebTestClient.bindToController()의 인자로 전달되어 WebTestClient 인스턴스가 생성된다.  
+* 모든 테스트 준비가 완료되어 WebTestClient를 사용해서 /design/recent 의 GET 요청을 제출하고 기대하는 응답이 오는지 검사할 준비
+* get().uri("/design/recent")의 호출은 제출(submit)요청을 나타내며 그 다음에 exchange()를 호출하면 해당 요청을 제출한다. 그리고 이 요청은 WebTestClient와 연결된 컨트롤러인 DesignTacoController에 의해 처리된다. 
+* 마지막으로 요청 응답이 expectStatus()를 호출하여 응답이 HTTP 200(OK) 상태  코드를 갖는지 확인한다.
+* jsonPath()를 여러  번 호출하여 응답 몸체의 JSON이 기대한 값을 갖는지  검사한다. 
+
+####  11.3.2 POST 요청 테스트하기 
+* 모든 종류의 HTTP 메서드를 테스트 하는 데도 사용할 수 있다. 
+*  /design의 POST 요청을 제출하여 타코 클라우드 API의 타코 생성 엔드포인트를 테스트한다.  
+
+
 ```java
 
 package tacos.web;
