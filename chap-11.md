@@ -147,7 +147,12 @@ public class RouterFunctionConfig {
 
 #### 11.3.1 GET 요청 테스트하기
 * recentTacos() 메서드에 관해 /design/recent 경로의 HTTP GET 요청이 생기면 12개까지의 타코를 포함하는 JSON 페이로드가 응답에 포함되어야 한다. 
-* WebTestClient를 사용해서 DesignTacoControllerTest 테스트 하기  
+#### WebTestClient를 사용해서 DesignTacoControllerTest 테스트 하기  
+* shouldReturnRecentTacos() 메서드는 Flux<Taco> 타입의 테스트 데이터 생성
+* 모의(mock) TacoRepository의 findAll() 메서드의 반환 값으로 생성된 Flux 제공
+* Flux가 발행하는 Taco 객체는 testTaco()라는 이름의 유틸리티 메서드에서 생성되며 이 메서드에서는 인자로 받은 숫자로 ID와 이름을 갖는 Taco 객체를 생성한다. 
+* shouldReturnRecentTacos() 메서드에서는 모의 TacoRepository를 DesigTacoController의 생성자에 주입하여 이 클래스의 인스턴스를 생성한다.
+* 그리고 이 인스턴스는 WebTestClient.bindToController()의 인자로 전달되어 WebTestClient 인스턴스가 생성된다.  
 ```java
 
 package tacos.web;
