@@ -6,6 +6,9 @@ https://devahea.github.io/2019/04/21/Spring-WebFlux는-어떻게-적은-리소�
 
 https://projectreactor.io/docs/core/release/api/reactor/core/publisher/Mono.html
 
+동작 흐름 
+https://m.blog.naver.com/PostView.nhn?blogId=gngh0101&logNo=221538537388&proxyReferer=https:%2F%2Fwww.google.com%2F
+
 #### 이 장에서 배우는 내용
 * 스프링 WebFlux 사용하기
 * 리액티브 컨트롤러와 클라이언트 작성하고 테스트하기
