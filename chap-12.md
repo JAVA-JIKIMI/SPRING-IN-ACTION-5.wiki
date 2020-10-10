@@ -375,3 +375,18 @@ import tacos.Order;
 public interface OrderRepository extends ReactiveMongoRepository<Order, String> {
 
 }
+```
+Order 문서는 자주 생성될 것이다. 따라서 ReactiveMongoRepository를 확장한다.
+```java
+package tacos.data;
+
+import org.springframework.data.mongodb.repository.ReactiveMongoRepository;
+import reactor.core.publisher.Mono;
+import tacos.User;
+
+public interface UserRepository extends ReactiveMongoRepository<User, String> {
+
+  Mono<User> findByUsername(String username);
+
+}
+```
