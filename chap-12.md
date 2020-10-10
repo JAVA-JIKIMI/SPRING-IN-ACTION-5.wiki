@@ -68,3 +68,76 @@ tacoFlux.subscribe(
 tacoRepo의 save는 여전히 블로킹 오퍼레이션이다. 
 
 그러나 Flux나 Mono가 발행하는 데이터를 소비하고 처리하는 Reactive 방식의 subscribe()를 사용하므로 블로킹 방식의 일괄처리보다는 더 바람직하다.
+
+## 리액티브 몽고DB 리퍼지터리 작성하기
+
+NoSql 중 하나인 몽고DB는 문서형 DB다. 몽고DB는 BSON(Binary JSON) 형식의 문서로 데이터를 저장하며, 다른 DB에서 데이터를 쿼리하는 것과 거의 유사한 방법으로 문서를 
+쿼리하거나 검색할 수 있다. 
+
+몽고DB를 스프링 데이터로 사용하는 방법은 JPA를 스프링 데이터로 사용하는 방법과 크게 다르지 않다. 
+
+즉, 도메인 타입을 문서 구조로 매핑하는 애노테이션을 도메인 클래스에 지정한다. 
+
+그리고 JPA와 동일한 프로그래밍 모델을 따르는 Repository Interface를 작성하면 된다.
+***
+**스프링 데이터 몽고DB 활성화하기**
+리액티브 스프링 데이터 몽고DB 스타터 의존성을 추가하자.
+```xml
+<dependency>
+   <groupId>org.springframework.boot</groupId>
+   <artifactId>spring-boot-starter-data-mongodb-reactive</artifactId>
+</dependency>
+```
+이렇게 빌드에 의존성을 추가하면 스프링 데이터 리액티브 몽고DB 지원을 활성화하는 자동-구성이 수행된다. (Repository Interface 자동 구현) 
+
+스프링 데이터 몽고DB는 기본적으로 27017 포트를 리스닝한다. 
+
+그러나 테스트와 개발에 편리하도록 in-memory 내장 몽고DB를 사용할 수도 있다. 아래와 같이 Flapdoodle 의존성을 빌드에 추가한다.
+```xml
+<dependency>
+   <groupId>de.flapdoodle.embed</groupId>
+   <artifactId>de.flapdoodle.embed.mongo</artifactId>
+</dependency>
+```
+***
+**도메인 타입을 문서로 매핑하기**
+스프링 데이터 몽고DB는 몽고DB에 저장되는 문서 구조로 도메인 타입을 매핑하는 데 유용한 애노테이션들을 제공한다. 
+
+그 중 아래 3개가 가장 많이 사용된다.
+```
+@Id : 지정된 속성을 문서 ID로 지정한다. Serializable 타입인 어떤 속성에도 지정할 수 있다.
+
+@Document : 지정된 도메인 타입을 몽고DB에 저장되는 문서로 선언한다.
+
+@Field : 몽고DB의 문서에 속성을 저장하기 위해 필드 이름(과 선택적으로 순서)을 지정한다. 
+@Field가 지정되지 않은 도메인 타입의 속성들은 필드 이름과 속성 이름을 같은 것으로 간주된다.
+```
+이 애노테이션들을 이용하여 Ingredient 클래스를 작성한다.
+```java
+package tacos;
+
+import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.mapping.Document;
+
+import lombok.AccessLevel;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import lombok.RequiredArgsConstructor;
+
+@Data
+@RequiredArgsConstructor
+@NoArgsConstructor(access=AccessLevel.PRIVATE, force=true)
+@Document
+public class Ingredient {
+  
+  @Id
+  private final String id;
+  private final String name;
+  private final Type type;
+  
+  public static enum Type {
+    WRAP, PROTEIN, VEGGIES, CHEESE, SAUCE
+  }
+
+}
+```
