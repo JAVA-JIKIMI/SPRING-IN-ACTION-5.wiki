@@ -411,3 +411,22 @@ spring:
 	- 구성의 변경 알림을 전파하는 수단이다.
   - 메시지 브로커 설정
 - Gogs 알림 추출기 생성
+  - 책 집필 당시에는 지원되지 않아 코드를 직접 작성함
+  - 최신 버전에는 Gogs 알림도 지원하여 해당 코드를 애플리케이션에 포함시킬 필요 없음
+  - 코드 : https://livebook.manning.com/book/spring-in-action-fifth-edition/chapter-14/1
+  - 해당 기능과 관련된 github 이슈 : https://github.com/spring-cloud/spring-cloud-config/pull/1003
+- 구성 서버 클라이언트에 속성의 자동 리프레시 활성화
+  - 구성 서버 클라이언트에 의존성 추가
+    ```xml
+    <!-- RabbitMQ -->
+    <dependency>
+      <groupId>org.springframework.cloud</groupId>
+      <artifactId>spring-cloud-starter-bus-amqp</artifactId>
+    </dependency>
+   
+    <!-- Kafka -->
+    <dependency>
+      <groupId>org.springframework.cloud</groupId>
+      <artifactId>spring-cloud-starter-bus-kafka</artifactId>
+    </dependency>
+    ```
