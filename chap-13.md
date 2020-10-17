@@ -12,7 +12,9 @@
 
 ### MSA란?
 
-니모의 문피쉬와 같은 것
+- 니모의 문피쉬와 같다.  
+- 각각의 문피쉬들이 모여 황새치, 문서, 배 등 재미있는 모양을 만들어낸다.  
+- 그러나 각각의 문피쉬는 자신만의 비늘, 지느러미, 아가미, 눈, 장기, 그리고 희망과 꿈을 가진다.  
 
 ![https://vignette.wikia.nocookie.net/disney/images/1/16/Moonfish-ship.jpg/revision/latest?cb=20150611172306](https://vignette.wikia.nocookie.net/disney/images/1/16/Moonfish-ship.jpg/revision/latest?cb=20150611172306)
 
@@ -41,7 +43,8 @@
 - 각 마이크로서비스에 적용할 테크놀러지를 다르게 선택할 수 있다
 - 언제든 프로덕션으로 이양할 수 있다
 
-([https://www.nginx.com/blog/introduction-to-microservices/](https://www.nginx.com/blog/introduction-to-microservices/))
+**참고**  
+Nginx 공식문서 ([https://www.nginx.com/blog/introduction-to-microservices/](https://www.nginx.com/blog/introduction-to-microservices/))
 
 ## 2. 서비스 레지스트리 설정하기
 
