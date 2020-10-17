@@ -430,3 +430,39 @@ spring:
       <artifactId>spring-cloud-starter-bus-kafka</artifactId>
     </dependency>
     ```
+
+- test에 사용한 docker-compose.yml
+```yml
+version: '3'
+services:
+  db:
+    image: mysql
+    ports:
+      - "3307:3306"
+    environment:
+      - MYSQL_ROOT_PASSWORD=root!
+
+  repo:
+    image: gogs/gogs
+    ports:
+      - "10022:22"
+      - "10080:3000"
+    volumes:
+      - ./gogs:/data
+
+  vault:
+    image: vault
+    ports:
+      - "8400:8200"
+    volumes:
+      - ./vault/config:/vault/config
+      - ./vault/policies:/vault/policies
+      - ./vault/data:/vault/data
+    environment:
+      - VAULT_ADDR=http://0.0.0.0:8200
+      - VAULT_API_ADDR=http://0.0.0.0:8200
+      - VAULT_ADDRESS=http://0.0.0.0:8200
+    cap_add:
+      - IPC_LOCK
+    command: vault server -dev -dev-root-token-id=roottoken -dev-listen-address="0.0.0.0:8200"
+```
