@@ -438,7 +438,7 @@ services:
   db:
     image: mysql
     ports:
-      - "3307:3306"
+      - "3306:3306"
     environment:
       - MYSQL_ROOT_PASSWORD=root!
 
@@ -453,7 +453,7 @@ services:
   vault:
     image: vault
     ports:
-      - "8400:8200"
+      - "8200:8200"
     volumes:
       - ./vault/config:/vault/config
       - ./vault/policies:/vault/policies
@@ -466,3 +466,4 @@ services:
       - IPC_LOCK
     command: vault server -dev -dev-root-token-id=roottoken -dev-listen-address="0.0.0.0:8200"
 ```
+gogs에서 DB 설정할 때, 'db:3306' 으로 설정해야 함.
