@@ -286,25 +286,25 @@ pom.xml 파일에서 마우스 오른쪽 클릭 > Spring - Edit Starters 클릭 
 
 ```yaml
 spring:
-	application:
-		name: ingredient-service
+    application:
+        name: ingredient-service
 ```
 
 이제 유레카 대시보드에 ingredient-service 라는 이름으로 서비스가 나타난다.
 
 ```yaml
 server:
-	port: 0
+    port: 0
 ```
 
 서비스 포트의 충돌을 막기위해 포트를 0으로 설정한다. 서버 포트를 0으로 설정하면 각 서비스 애플리케이션이 시작될 때 포트 번호가 무작위로 선택된다. 
 
 ```yaml
 eureka:
-	client:
-		service-url:
-				defaultZone: http://eureka1.tacocloud.com:8761/eureka/,
-										 http://eureka2.tacocloud.com:8762/eureka/
+        client:
+        service-url:
+            defaultZone: http://eureka1.tacocloud.com:8761/eureka/,
+                         http://eureka2.tacocloud.com:8762/eureka/
 ```
 
 위 url의 포트로 리스닝하는 유레카 서버에 등록되도록 클라이언트가 구성된다. 장애 대비를 위해 두 개의 유레카 서버를 사용하도록 구성했다.
