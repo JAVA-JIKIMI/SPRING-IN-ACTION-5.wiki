@@ -465,5 +465,7 @@ services:
     cap_add:
       - IPC_LOCK
     command: vault server -dev -dev-root-token-id=roottoken -dev-listen-address="0.0.0.0:8200"
-```
-gogs에서 DB 설정할 때, 'db:3306' 으로 설정해야 함.
+```  
+
+  - gogs에서 DB 설정할 때, 'db:3306' 으로 설정해야 함.
+  - webhook에서 payload URL에 'http://host.docker.internal:8888/monitor'로 설정해야 한다.
