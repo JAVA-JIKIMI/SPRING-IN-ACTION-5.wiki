@@ -27,7 +27,7 @@ Welcome to the SPRING-IN-ACTION-5 wiki!
 ## PART 4. 클라우드 네이티브 스프링
 * [[chap 13] 서비스 탐구하기 @박효원](https://github.com/JAVA-JIKIMI/SPRING-IN-ACTION-5/wiki/chap-13)
 * [[chap 14] 클라우드 구성 관리 @김지훈](https://github.com/JAVA-JIKIMI/SPRING-IN-ACTION-5/wiki/chap-14)
-* [[chap 15]  @이승민](https://github.com/JAVA-JIKIMI/SPRING-IN-ACTION-5/wiki/chap-15)
+* [[chap 15] 실패와 지연처리하기 @이승민](https://github.com/JAVA-JIKIMI/SPRING-IN-ACTION-5/wiki/chap-15)
 
 ## PART 4. 스프링 배포
 * [[chap 16] 스프링 부트 액추에이터 사용하기 @정인철](https://github.com/JAVA-JIKIMI/SPRING-IN-ACTION-5/wiki/chap-16)
