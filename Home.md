@@ -30,4 +30,4 @@ Welcome to the SPRING-IN-ACTION-5 wiki!
 * [[chap 15]  @이승민](https://github.com/JAVA-JIKIMI/SPRING-IN-ACTION-5/wiki/chap-15)
 
 ## PART 4. 스프링 배포
-* [[chap 16] 서비스 탐구하기 @정인철](https://github.com/JAVA-JIKIMI/SPRING-IN-ACTION-5/wiki/chap-16)
+* [[chap 16] 스프링 부트 액추에이터 사용하기 @정인철](https://github.com/JAVA-JIKIMI/SPRING-IN-ACTION-5/wiki/chap-16)
