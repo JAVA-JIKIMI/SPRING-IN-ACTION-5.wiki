@@ -968,6 +968,18 @@ public class ActuatorSecurityConfig extends WebSecurityConfigurerAdapter {
 }
 ```
 
+# 실습 스크립트
+```code
+java -jar config-server/target/config-server-0.0.16-SNAPSHOT.jar
+java -jar hystrix-dashboard/target/hystrix-dashboard-0.0.16-SNAPSHOT.jar
+java -jar service-registry/target/service-registry-0.0.16-SNAPSHOT.jar
+java -jar taco-service/target/taco-service-0.0.16-SNAPSHOT.jar
+java -jar turbine-server/target/turbine-server-0.0.16-SNAPSHOT.jar
+
+curl localhost:8081/tacos -H"Content-type: application/json" -d'{"name":"TEST TACO", "ingredients":[{"id":"FLOT","name":"Flor Tortila"},{"id":"LETC","name":"Lettuc"},{"id":"GRBF","name":"Ground Beef"}]}
+'
+```
+
 # 요약
 
 - 스프링 부트 액추에이터는 HTTP와 JMX MBeans 모두의 엔드포인트를 제공한다. 엔드포인트는 스프링 부트 애플리케이션의 내부 활동을 볼 수 있게 한다.
