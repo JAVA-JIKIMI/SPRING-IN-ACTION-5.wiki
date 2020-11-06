@@ -7,12 +7,12 @@
 > 실행 가능 JAR 파일이나 자바 WAR 파일은 프로덕션 환경에서 애플리케이션읇 배포하는 확실한 방법
 
 [파일 타입]
-https://ifuwanna.tistory.com/224
+* https://ifuwanna.tistory.com/224
 
 ### 자버 애플리케이션 서버에 배포하기 (WAR 파일)
 ex) 톰캣, 웹스피어, 웹로직 등의 웹서버 또는 자바 애플리케이션 서버에 애플리케이션을 빌드  (실행시 WAS, 웹서버가 필요함)
 [참고 자료 - Springboot에서 jar에서 war 파일을 만들게 설정 변경하기]
-https://hue9010.github.io/spring/springboot-war/
+* https://hue9010.github.io/spring/springboot-war/
 
 ### 클라우드에 배포하기
 여러 클라우드 플랫폼으로 애플리케이션을 배포한다면 실행 가능한 JAR 파일 배포가 최상의 선택 
@@ -26,4 +26,7 @@ https://hue9010.github.io/spring/springboot-war/
 #### 클라우드 파운드리는 애플리케이션의 개발, 배포, 확장을 위한 오픈소스/멀티 클라우드 PaaS 플랫폼이며, 클라우드 파운드리 재단에 의해 최초 개발되었다. 
 > 상용 버전은 스프링 플랫폼의 프레임워크와 다른 라이브러리를 주관하는 피보탈사에서 제공한다. 
 > 식자재 서비스 애플리케이션을 빌드하고 PWS(pivotal Web Services)에 배포 
+
+[명령행 도구 download]
+* https://console.run.pivotal.io/tools
  
