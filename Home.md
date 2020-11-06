@@ -33,3 +33,4 @@ Welcome to the SPRING-IN-ACTION-5 wiki!
 * [[chap 16] 스프링 부트 액추에이터 사용하기 @정인철](https://github.com/JAVA-JIKIMI/SPRING-IN-ACTION-5/wiki/chap-16)
 * [[chap 17] 스프링 관리하기 @노시준](https://github.com/JAVA-JIKIMI/SPRING-IN-ACTION-5/wiki/chap-17)
 * [[chap 18] JMX로 스프링 모니터링하기 @박효원](https://github.com/JAVA-JIKIMI/SPRING-IN-ACTION-5/wiki/chap-18)
+* [[chap 19] 스프링 배포하기 @이경희](https://github.com/JAVA-JIKIMI/SPRING-IN-ACTION-5/wiki/chap-19)
