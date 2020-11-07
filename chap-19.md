@@ -148,5 +148,7 @@ $ docker run -p  8080:8081 \
              tacocloud/ingredient-service
 ```
 > 컨테이너의 스프링 부트 애플리케이션이 8081 포트로 실행되도록 구성했으므로 -p 매개변수에서는 내부 포트를 호스트의 8080 포트로 연결시킨다. 
+
 > --link 매개변수는 이 컨테이너를 tacocloud-mongo 컨테이너와 연결시킨다. 그리고 이때 tacocloud-mongo 컨테이너의 호스트 이름을 mongo로 지정한다. 스프링 데이터가 이 호스트 이름을 사용해서 연결할 수 있도록 하기 위해서다. 
+
 > 마지막으로 새 컨테이너에서 실행되는 이미지의 이름 (tacocloud/ingredient-service)을 지정한다. 
