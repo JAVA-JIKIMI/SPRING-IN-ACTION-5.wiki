@@ -27,5 +27,82 @@ ex) 톰캣, 웹스피어, 웹로직 등의 웹서버 또는 자바 애플리케�
 > 상용 버전은 스프링 플랫폼의 프레임워크와 다른 라이브러리를 주관하는 피보탈사에서 제공한다. 
 > 식자재 서비스 애플리케이션을 빌드하고 PWS(pivotal Web Services)에 배포 
 
+* PWS를 사용하려면 계정을 등록해야 하며 계정이 등록되면 아래에서 cf 명령행 도구를 다운로드하여 설치
+* cf 명령행 도구를 사용하여 클라우드 파운드리에 애플리케이션을 푸시한다.
 [명령행 도구 download]
 * https://console.run.pivotal.io/tools
+```java
+$ mvn  package
+````
+
+```java
+$ gradlew build
+````
+
+```java
+$ cf push ibngredient-service -p target/ingredient-service-0.0.19-SNAPSHOT.jar
+````
+### 19.4 도커 컨테이너에서 스프링 부트 실행하기 
+* 도커는 클라우드에서 모든 종류의 애플리케이션을 배포하는 사실상의 표준이 되었다.  
+* 도커로 생성되는 것과 같은 컨테이너 애플리케이션의 아이디어는 실세계의 컨테이너에서 비롯되었다. 
+* 선적 물품을 담는 모든 컨테이너는 내용물과 무관하게 표준화된 크기와 형태를 갖는다. 따라서 컨테이너는 쉽게 배에 쌓아 올리거나 기차나 트럭으로 운반할 수 있다. 
+* 이와 유사한 방법으로 컨테이너 애플리케이션은 공통된 컨테이너 형식을 공유하므로 컨테이너에 포함된 애플리케이션과 무관하게 어디서든 배포 및 실행할 수 있다. 
+
+### 도커 이미지 생성 (도커의 3가지 기억하자 - dockerfile, image, container)
+[도커 기본]
+*  https://youtu.be/1I3xDzFPxJ4
+
+[도커 get started]
+* https://www.docker.com/get-started
+> 다운로드 후 hub 로그인 
+
+* Spotify(스포티파이)의 메이븐 플러그인을 사용하면 스프링 부트 빌드의 결과를 더 쉽게 도커 컨테이너로 생성할 수 있다. 
+```java
+<build>
+    <plugins>
+    ...
+    <plugin>
+    <groupId>com.spotify</groupId>
+    <artifactId>docker-file-maven-plugin</artifactId>
+    <version>1.4.3</version>
+    <configuration>
+        <repository>
+             ${docker.image.prefix}/${project.artifactId}
+        </repository>
+        <buildArgs>
+            <JAR_FILE>target/${project.build.finalName}.jar</JAR_FILE>
+        </buildArgs>
+    </configuration>
+    </plugin>
+    </plugin>
+</build>
+```
+* <configuration> 블록 아래에는 도커 이미지 생성에 필요한 속성들을 설정한다.
+* <repository> 요소에는 도커 리퍼지터리에 나타나는 도커 이미지의 이름을 지정한다. 
+* 여기서 지정했듯이 이름의 제일 앞에는 docker.image.prefix 라는 이름의 메이븐 속성 값이 지정되고 그 다음에는 메이븐 프로젝트의 artifact ID가 붙는다. 
+* 프로젝트의 artifact  ID는 바로 위의 artifactId 요소에 지정되어 있으며 docker.image.prefix 속성은 다음과 같이 properties 요소에 지정해야 한다. 
+* <buildArgs> 요소 아래에는 메이븐 빌드가 생성되는 JAR 파일을 지정한다. (도커 이미지에 포함시키기 위해)
+* 이때 target 디렉터리에 있는 JAR 파일의 이름을 결정하기 위해 메이븐 속성인 project.build.finalName 을 사용한다. 
+
+```java
+<properties>
+...
+<docker.image.prefix>tacocloud</docker.image.prefix>
+</properties>
+
+```
+> 이것이 타코 클라우드 식자재 서비스의 pom.xml 파일이었다면 결과로 생성되는 도커 이미지는 도커 리퍼지터리의 tacocloud/ingredient-service에 저장되었을 것이다. 
+
+#### 이처럼 메이븐 빌드 명세에 제공한 정보 외의 다른 모든 도커 이미지 정보는 Dockerfile이라는 이름의 파일에 정의된다. 
+### 도커 이미지 docker 파일
+```java
+FROM openjdk:8-jdk-alpine
+ENV SPRING_PROFILES_ACTIVE docker
+VOLUMN /tmp
+ARG JAR_FILE
+COPY ${JAR_FILE} app.jar
+ENTRYPOINT ["java", `
+            "-Djava.security.egd=file:/dev/.urandom", `
+            "-jar", `
+            "/app.jar"]
+```
